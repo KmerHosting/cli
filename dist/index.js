@@ -180,7 +180,7 @@ async function searchDomains(names) {
     const list = names.map((name) => name.trim()).filter(Boolean);
     if (list.length < 1 || list.length > 20)
         throw new Error("Pass between 1 and 20 domain names to `domains search`.");
-    const base = (process.env.KMERHOSTING_DOMAIN_SEARCH_URL ?? "https://domain.kmerhosting.com").replace(/\/+$/, "");
+    const base = (process.env.KMERHOSTING_DOMAIN_SEARCH_URL ?? "https://api.kmerhosting.com").replace(/\/+$/, "");
     const response = await fetch(`${base}/api/domain-search?${new URLSearchParams({ domains: list.join(",") })}`, { headers: { Accept: "application/json" } });
     const text = await response.text();
     let payload = {};
