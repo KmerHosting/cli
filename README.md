@@ -69,4 +69,4 @@ The CLI uses the same customer API key as the official SDK. Keep it out of sourc
 
 ## License
 
-Apache-2.0. KmerHosting trademarks are not granted by the license.
+KmerHosting CLI is free software under the [Apache License 2.0](LICENSE). KmerHosting trademarks are not granted by the license.
