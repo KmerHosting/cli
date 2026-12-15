@@ -102,3 +102,5 @@ python3 -I scripts/sync-operations.py https://api.kmerhosting.com/openapi.json s
 `tests/fixtures/typescript-golden.json` holds, for each command line, what the TypeScript CLI printed on stdout and stderr, its exit status and every request it sent to a local fake API. It was recorded once from KmerHosting/cli (the TypeScript script that recorded it was removed so the repository holds only Rust; its history is in git). `cargo test` replays it.
 
 CI (`.github/workflows/ci.yml`, ubuntu-24.04) runs formatting, clippy, the tests, a release build with a smoke test of the binary, and `cargo audit`.
+
+Releases (`.github/workflows/release.yml`): publishing a GitHub release `vX.Y.Z` whose tag matches the version in `Cargo.toml` builds `kmerhosting` for Linux (x86_64 and arm64, static musl), macOS (arm64 and x86_64) and Windows (x86_64), and attaches each archive with its `.sha256` and a `SHA256SUMS` file. It can be run by hand for an existing tag (workflow_dispatch), and a pull request that changes the workflow builds every target without publishing.

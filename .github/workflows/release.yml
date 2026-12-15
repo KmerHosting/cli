@@ -1,0 +1,147 @@
+name: Release
+
+# Builds the `kmerhosting` binary for Linux, macOS and Windows and attaches it, with its SHA-256,
+# to a GitHub release. It runs when a release is published (gh release create vX.Y.Z), and can be
+# run by hand for an existing tag. The tag must match the version in Cargo.toml.
+# A pull request that changes this file builds every target without publishing anything.
+
+on:
+  release:
+    types: [published]
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: Release tag to build (for example v1.2.3)
+        required: true
+        type: string
+  pull_request:
+    paths:
+      - .github/workflows/release.yml
+
+permissions:
+  contents: read
+
+concurrency:
+  group: cli-rust-release-${{ github.event.release.tag_name || inputs.tag || github.ref }}
+  cancel-in-progress: false
+
+defaults:
+  run:
+    shell: bash
+
+env:
+  TAG: ${{ github.event.release.tag_name || inputs.tag }}
+
+jobs:
+  build:
+    name: Build (${{ matrix.target }})
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 30
+    strategy:
+      fail-fast: true
+      matrix:
+        include:
+          - { os: ubuntu-24.04, target: x86_64-unknown-linux-musl, run: true }
+          - { os: ubuntu-24.04-arm, target: aarch64-unknown-linux-musl, run: true }
+          - { os: macos-14, target: aarch64-apple-darwin, run: true }
+          - { os: macos-14, target: x86_64-apple-darwin, run: false }
+          - { os: windows-2022, target: x86_64-pc-windows-msvc, run: true }
+    steps:
+      - name: Check the tag
+        if: github.event_name != 'pull_request'
+        run: |
+          [[ "$TAG" =~ ^v[0-9]+\.[0-9]+\.[0-9]+([.+-][0-9A-Za-z.+-]+)?$ ]] || { echo "::error::Not a release tag: $TAG"; exit 1; }
+
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ env.TAG || github.sha }}
+
+      - name: The tag matches the version in Cargo.toml
+        if: github.event_name != 'pull_request'
+        run: |
+          version="$(sed -n 's/^version = "\(.*\)"$/\1/p' Cargo.toml | head -n1)"
+          [[ "v$version" == "$TAG" ]] || { echo "::error::Cargo.toml says $version, the tag is $TAG"; exit 1; }
+
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          targets: ${{ matrix.target }}
+
+      - name: Install musl tools
+        if: contains(matrix.target, 'musl')
+        run: sudo apt-get update && sudo apt-get install -y --no-install-recommends musl-tools
+
+      - name: Build
+        run: cargo build --release --locked --target "${{ matrix.target }}"
+
+      - name: Check the binary (version, help, no key)
+        if: matrix.run
+        run: |
+          set -euo pipefail
+          bin="target/${{ matrix.target }}/release/kmerhosting"
+          [[ -f "$bin" ]] || bin="$bin.exe"
+          version="$("$bin" --version | tr -d '\r')"
+          test "$version" = "$(cargo pkgid | sed 's/.*[#@]//')"
+          "$bin" --help | grep -q "KMERHOSTING_API_KEY"
+          if [[ "${{ matrix.target }}" == *linux-musl ]]; then
+            file "$bin" | tee /dev/stderr | grep -Eq 'static(-pie)? linked'
+          fi
+
+      - name: Package
+        run: |
+          set -euo pipefail
+          name="kmerhosting-cli-${{ matrix.target }}"
+          stage="$(mktemp -d)/$name"
+          mkdir -p "$stage" dist
+          if [[ "${{ matrix.target }}" == *windows* ]]; then
+            cp "target/${{ matrix.target }}/release/kmerhosting.exe" "$stage/"
+          else
+            install -m 0755 "target/${{ matrix.target }}/release/kmerhosting" "$stage/kmerhosting"
+          fi
+          cp README.md LICENSE "$stage/"
+          if [[ "${{ matrix.target }}" == *windows* ]]; then
+            (cd "$(dirname "$stage")" && 7z a -tzip "$GITHUB_WORKSPACE/dist/$name.zip" "$name" >/dev/null)
+            asset="$name.zip"
+          else
+            tar -C "$(dirname "$stage")" -czf "dist/$name.tar.gz" "$name"
+            asset="$name.tar.gz"
+          fi
+          cd dist
+          if command -v sha256sum >/dev/null; then sha256sum "$asset" > "$asset.sha256"; else shasum -a 256 "$asset" > "$asset.sha256"; fi
+          cat "$asset.sha256"
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: kmerhosting-cli-${{ matrix.target }}
+          path: dist/*
+          if-no-files-found: error
+
+  publish:
+    name: Attach to the release
+    needs: build
+    if: github.event_name != 'pull_request'
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          path: dist
+          merge-multiple: true
+
+      - name: Check the SHA-256 files and write SHA256SUMS
+        working-directory: dist
+        run: |
+          set -euo pipefail
+          for f in *.sha256; do sha256sum --check --strict "$f"; done
+          cat *.sha256 > SHA256SUMS
+          ls -l
+
+      - name: Attach
+        working-directory: dist
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          # The archives first, then their checksums, so a checksum never points to a missing file.
+          gh release upload "$TAG" kmerhosting-cli-*.tar.gz kmerhosting-cli-*.zip --clobber --repo "$GITHUB_REPOSITORY"
+          gh release upload "$TAG" *.sha256 SHA256SUMS --clobber --repo "$GITHUB_REPOSITORY"
