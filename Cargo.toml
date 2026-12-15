@@ -1,0 +1,32 @@
+[package]
+name = "kmerhosting-cli"
+version = "0.4.0"
+edition = "2024"
+rust-version = "1.88"
+publish = false
+license = "Apache-2.0"
+description = "Official command-line interface for the KmerHosting API (Rust port of KmerHosting/cli)."
+repository = "https://github.com/KmerHosting/cli-rust"
+
+[[bin]]
+name = "kmerhosting"
+path = "src/main.rs"
+
+[dependencies]
+clap = { version = "4.6", default-features = false, features = ["std", "derive"] }
+percent-encoding = "2.3.2"
+reqwest = { version = "0.13.5", default-features = false, features = ["rustls"] }
+serde_json = { version = "1.0.157", features = ["preserve_order", "float_roundtrip"] }
+tokio = { version = "1.54.2", features = ["rt", "macros"] }
+url = "2.5.9"
+uuid = { version = "1.29.3", features = ["v4"] }
+
+[dev-dependencies]
+serde_json = "1.0.157"
+axum = { version = "0.8", default-features = false, features = ["http1", "tokio"] }
+tokio = { version = "1.54.2", features = ["full"] }
+
+[profile.release]
+lto = "thin"
+codegen-units = 4
+strip = true
