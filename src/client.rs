@@ -137,6 +137,41 @@ impl Client {
         self.request(method, path, body, Some(key).filter(|k| !k.is_empty())).await
     }
 
+    /// A read sent with another method than GET (an operation that only computes, like a quote).
+    pub async fn read_with(&self, method: Method, path: &str, body: Option<Value>) -> Result<Payload> {
+        self.request(method, path, body, None).await
+    }
+
+    /// The bytes of a file answer (an invoice PDF).
+    pub async fn download(&self, path: &str) -> Result<Vec<u8>> {
+        let url = fetch_url(&format!("{}{}", self.base_url, path))?;
+        let response = self
+            .http
+            .get(url)
+            .header("Authorization", format!("Bearer {}", self.api_key))
+            .send()
+            .await
+            .map_err(|_| CliError::from("fetch failed"))?;
+        let status = response.status();
+        let request_id = header(response.headers(), "X-Request-Id");
+        let bytes = response.bytes().await.map_err(|_| CliError::from("fetch failed"))?;
+        if !status.is_success() {
+            let payload = serde_json::from_slice::<Value>(&bytes).ok();
+            let error = js::prop(payload.as_ref(), "error");
+            return Err(CliError::Api {
+                message: js::nullish(js::prop(error, "message"))
+                    .map(js::string)
+                    .unwrap_or_else(|| format!("KmerHosting API request failed with status {}.", status.as_u16())),
+                code: js::nullish(js::prop(error, "code"))
+                    .map(js::string)
+                    .unwrap_or_else(|| "request_failed".into()),
+                status: status.as_u16(),
+                request_id: request_id.filter(|id| !id.is_empty()),
+            });
+        }
+        Ok(bytes.to_vec())
+    }
+
     async fn request(&self, method: Method, path: &str, body: Option<Value>, idempotency_key: Option<String>) -> Result<Payload> {
         let url = fetch_url(&format!("{}{}", self.base_url, path))?;
         let mut request = self

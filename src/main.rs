@@ -1,11 +1,13 @@
 //! `kmerhosting`: the official command-line interface for the KmerHosting API.
 //!
 //! Rust port of KmerHosting/cli (`@kmerhosting/cli` 0.4.0): same commands, options, environment
-//! variables, output and exit status. See `kmerhosting --help`.
+//! variables, output and exit status, plus `operations` and `call` for every operation of the API.
+//! See `kmerhosting --help`.
 
 mod cli;
 mod client;
 mod js;
+mod operations;
 mod output;
 mod search;
 
