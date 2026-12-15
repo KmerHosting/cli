@@ -1,0 +1,4739 @@
+{
+  "generated_by": "scripts/typescript-golden.mjs",
+  "source": "KmerHosting/cli 0.4.0 (dist/index.js) with @kmerhosting/sdk 0.3.0",
+  "node": "v22.23.5",
+  "cases": [
+    {
+      "name": "help",
+      "argv": [
+        "--help"
+      ],
+      "env": {
+        "KMERHOSTING_API_KEY": null,
+        "KMERHOSTING_API_URL": "{BASE}",
+        "KMERHOSTING_DOMAIN_SEARCH_URL": "{BASE}"
+      },
+      "responses": [],
+      "expected": {
+        "exit": 0,
+        "stdout": "KmerHosting CLI 0.4.0\n\nUsage:\n  kmerhosting <resource> <command> [arguments] [options]\n\nResources:\n  account get                              Show the authenticated account\n  account api-usage                        List API request activity and client IPv4s\n  services list|view <id>                  List or inspect services\n  domains list|view <id>                   List or inspect domains\n  domains search <name...>                 Check availability and price (public, no API key)\n  domains dns list <domain-id>             List DNS records\n  domains dns create <domain-id>           Create a DNS record\n  domains dns update <domain-id> <record> <json>\n                                           Update a DNS record\n  domains dns delete <domain-id> <record>  Delete a DNS record\n  domains auto-renew <id> on|off           Change domain auto-renew\n  domains nameservers <id> <ns...>         Replace domain nameservers\n  email services                           List email hosting services\n  email provision <service-id>            Provision an email service\n  email dns-sync <service-id>              Synchronize email DNS\n  hosting services                         List shared-hosting services\n  hosting stats <service-id>               Show hosting statistics\n  hosting panel-access <service-id>        Create a temporary panel link\n  lxc list|view <id>                       List or inspect LXC instances\n  lxc metrics <id>                         Show LXC metrics for the last 24 hours\n  lxc action <id> start|stop|restart|freeze\n  lxc snapshots list|create|delete|restore <id> [name]\n  lxc password <id> <password>             Change the LXC root password\n  lxc reinstall <id> <distribution>        Erase and reinstall an LXC instance\n  lxc terminal-ticket <id>                 Create a 60-second terminal ticket\n  lxc auto-renew <id> on|off               Change LXC auto-renew\n  lxc billing-period <id> 1|3|6|12         Change the LXC billing period\n  kvm list|view <id>                       List or inspect KVM instances\n  kvm action <id> start|stop|shutdown|restart\n  kvm auto-renew <id> on|off               Change KVM auto-renew\n  kvm renew <id> [months]                  Renew a KVM instance\n  kvm cancel|keep-service <id>             Schedule or revoke KVM cancellation\n  kvm password <id> <password>              Reset KVM root password\n  kvm snapshots list <id>                  List KVM snapshots\n  kvm snapshots create <id> <name>         Create a KVM snapshot\n  kvm snapshots update <id> <snapshot>     Update a KVM snapshot\n  kvm snapshots delete <id> <snapshot>     Delete a KVM snapshot\n  kvm snapshots rollback <id> <snapshot>   Roll back a KVM snapshot\n\nOptions:\n  --json                                   Print machine-readable JSON\n  --base-url <url>                         Override the API URL\n  --idempotency-key <key>                 Reuse a mutation idempotency key\n  --target panel|filemanager               Hosting panel-access target\n  --yes                                    Confirm destructive operations\n  --version                                Print the CLI version\n  --help                                   Print this help\n\nAuthentication:\n  Set KMERHOSTING_API_KEY in the environment.\n\n",
+        "stderr": "",
+        "requests": []
+      }
+    },
+    {
+      "name": "no arguments prints help",
+      "argv": [],
+      "env": {
+        "KMERHOSTING_API_KEY": null,
+        "KMERHOSTING_API_URL": "{BASE}",
+        "KMERHOSTING_DOMAIN_SEARCH_URL": "{BASE}"
+      },
+      "responses": [],
+      "expected": {
+        "exit": 0,
+        "stdout": "KmerHosting CLI 0.4.0\n\nUsage:\n  kmerhosting <resource> <command> [arguments] [options]\n\nResources:\n  account get                              Show the authenticated account\n  account api-usage                        List API request activity and client IPv4s\n  services list|view <id>                  List or inspect services\n  domains list|view <id>                   List or inspect domains\n  domains search <name...>                 Check availability and price (public, no API key)\n  domains dns list <domain-id>             List DNS records\n  domains dns create <domain-id>           Create a DNS record\n  domains dns update <domain-id> <record> <json>\n                                           Update a DNS record\n  domains dns delete <domain-id> <record>  Delete a DNS record\n  domains auto-renew <id> on|off           Change domain auto-renew\n  domains nameservers <id> <ns...>         Replace domain nameservers\n  email services                           List email hosting services\n  email provision <service-id>            Provision an email service\n  email dns-sync <service-id>              Synchronize email DNS\n  hosting services                         List shared-hosting services\n  hosting stats <service-id>               Show hosting statistics\n  hosting panel-access <service-id>        Create a temporary panel link\n  lxc list|view <id>                       List or inspect LXC instances\n  lxc metrics <id>                         Show LXC metrics for the last 24 hours\n  lxc action <id> start|stop|restart|freeze\n  lxc snapshots list|create|delete|restore <id> [name]\n  lxc password <id> <password>             Change the LXC root password\n  lxc reinstall <id> <distribution>        Erase and reinstall an LXC instance\n  lxc terminal-ticket <id>                 Create a 60-second terminal ticket\n  lxc auto-renew <id> on|off               Change LXC auto-renew\n  lxc billing-period <id> 1|3|6|12         Change the LXC billing period\n  kvm list|view <id>                       List or inspect KVM instances\n  kvm action <id> start|stop|shutdown|restart\n  kvm auto-renew <id> on|off               Change KVM auto-renew\n  kvm renew <id> [months]                  Renew a KVM instance\n  kvm cancel|keep-service <id>             Schedule or revoke KVM cancellation\n  kvm password <id> <password>              Reset KVM root password\n  kvm snapshots list <id>                  List KVM snapshots\n  kvm snapshots create <id> <name>         Create a KVM snapshot\n  kvm snapshots update <id> <snapshot>     Update a KVM snapshot\n  kvm snapshots delete <id> <snapshot>     Delete a KVM snapshot\n  kvm snapshots rollback <id> <snapshot>   Roll back a KVM snapshot\n\nOptions:\n  --json                                   Print machine-readable JSON\n  --base-url <url>                         Override the API URL\n  --idempotency-key <key>                 Reuse a mutation idempotency key\n  --target panel|filemanager               Hosting panel-access target\n  --yes                                    Confirm destructive operations\n  --version                                Print the CLI version\n  --help                                   Print this help\n\nAuthentication:\n  Set KMERHOSTING_API_KEY in the environment.\n\n",
+        "stderr": "",
+        "requests": []
+      }
+    },
+    {
+      "name": "version",
+      "argv": [
+        "--version"
+      ],
+      "env": {
+        "KMERHOSTING_API_KEY": "kh_live_test",
+        "KMERHOSTING_API_URL": "{BASE}",
+        "KMERHOSTING_DOMAIN_SEARCH_URL": "{BASE}"
+      },
+      "responses": [],
+      "expected": {
+        "exit": 0,
+        "stdout": "0.4.0\n",
+        "stderr": "",
+        "requests": []
+      }
+    },
+    {
+      "name": "version wins over help",
+      "argv": [
+        "--help",
+        "--version"
+      ],
+      "env": {
+        "KMERHOSTING_API_KEY": "kh_live_test",
+        "KMERHOSTING_API_URL": "{BASE}",
+        "KMERHOSTING_DOMAIN_SEARCH_URL": "{BASE}"
+      },
+      "responses": [],
+      "expected": {
+        "exit": 0,
+        "stdout": "0.4.0\n",
+        "stderr": "",
+        "requests": []
+      }
+    },
+    {
+      "name": "help after a command",
+      "argv": [
+        "lxc",
+        "list",
+        "--help"
+      ],
+      "env": {
+        "KMERHOSTING_API_KEY": "kh_live_test",
+        "KMERHOSTING_API_URL": "{BASE}",
+        "KMERHOSTING_DOMAIN_SEARCH_URL": "{BASE}"
+      },
+      "responses": [],
+      "expected": {
+        "exit": 0,
+        "stdout": "KmerHosting CLI 0.4.0\n\nUsage:\n  kmerhosting <resource> <command> [arguments] [options]\n\nResources:\n  account get                              Show the authenticated account\n  account api-usage                        List API request activity and client IPv4s\n  services list|view <id>                  List or inspect services\n  domains list|view <id>                   List or inspect domains\n  domains search <name...>                 Check availability and price (public, no API key)\n  domains dns list <domain-id>             List DNS records\n  domains dns create <domain-id>           Create a DNS record\n  domains dns update <domain-id> <record> <json>\n                                           Update a DNS record\n  domains dns delete <domain-id> <record>  Delete a DNS record\n  domains auto-renew <id> on|off           Change domain auto-renew\n  domains nameservers <id> <ns...>         Replace domain nameservers\n  email services                           List email hosting services\n  email provision <service-id>            Provision an email service\n  email dns-sync <service-id>              Synchronize email DNS\n  hosting services                         List shared-hosting services\n  hosting stats <service-id>               Show hosting statistics\n  hosting panel-access <service-id>        Create a temporary panel link\n  lxc list|view <id>                       List or inspect LXC instances\n  lxc metrics <id>                         Show LXC metrics for the last 24 hours\n  lxc action <id> start|stop|restart|freeze\n  lxc snapshots list|create|delete|restore <id> [name]\n  lxc password <id> <password>             Change the LXC root password\n  lxc reinstall <id> <distribution>        Erase and reinstall an LXC instance\n  lxc terminal-ticket <id>                 Create a 60-second terminal ticket\n  lxc auto-renew <id> on|off               Change LXC auto-renew\n  lxc billing-period <id> 1|3|6|12         Change the LXC billing period\n  kvm list|view <id>                       List or inspect KVM instances\n  kvm action <id> start|stop|shutdown|restart\n  kvm auto-renew <id> on|off               Change KVM auto-renew\n  kvm renew <id> [months]                  Renew a KVM instance\n  kvm cancel|keep-service <id>             Schedule or revoke KVM cancellation\n  kvm password <id> <password>              Reset KVM root password\n  kvm snapshots list <id>                  List KVM snapshots\n  kvm snapshots create <id> <name>         Create a KVM snapshot\n  kvm snapshots update <id> <snapshot>     Update a KVM snapshot\n  kvm snapshots delete <id> <snapshot>     Delete a KVM snapshot\n  kvm snapshots rollback <id> <snapshot>   Roll back a KVM snapshot\n\nOptions:\n  --json                                   Print machine-readable JSON\n  --base-url <url>                         Override the API URL\n  --idempotency-key <key>                 Reuse a mutation idempotency key\n  --target panel|filemanager               Hosting panel-access target\n  --yes                                    Confirm destructive operations\n  --version                                Print the CLI version\n  --help                                   Print this help\n\nAuthentication:\n  Set KMERHOSTING_API_KEY in the environment.\n\n",
+        "stderr": "",
+        "requests": []
+      }
+    },
+    {
+      "name": "missing api key",
+      "argv": [
+        "account",
+        "get"
+      ],
+      "env": {
+        "KMERHOSTING_API_KEY": null,
+        "KMERHOSTING_API_URL": "{BASE}",
+        "KMERHOSTING_DOMAIN_SEARCH_URL": "{BASE}"
+      },
+      "responses": [],
+      "expected": {
+        "exit": 1,
+        "stdout": "",
+        "stderr": "Error: Set KMERHOSTING_API_KEY or pass apiKey to KmerHostingClient.\n",
+        "requests": []
+      }
+    },
+    {
+      "name": "empty api key",
+      "argv": [
+        "account",
+        "get"
+      ],
+      "env": {
+        "KMERHOSTING_API_KEY": "",
+        "KMERHOSTING_API_URL": "{BASE}",
+        "KMERHOSTING_DOMAIN_SEARCH_URL": "{BASE}"
+      },
+      "responses": [],
+      "expected": {
+        "exit": 1,
+        "stdout": "",
+        "stderr": "Error: Set KMERHOSTING_API_KEY or pass apiKey to KmerHostingClient.\n",
+        "requests": []
+      }
+    },
+    {
+      "name": "missing api key before unknown command",
+      "argv": [
+        "nothing"
+      ],
+      "env": {
+        "KMERHOSTING_API_KEY": null,
+        "KMERHOSTING_API_URL": "{BASE}",
+        "KMERHOSTING_DOMAIN_SEARCH_URL": "{BASE}"
+      },
+      "responses": [],
+      "expected": {
+        "exit": 1,
+        "stdout": "",
+        "stderr": "Error: Set KMERHOSTING_API_KEY or pass apiKey to KmerHostingClient.\n",
+        "requests": []
+      }
+    },
+    {
+      "name": "single dash is a positional",
+      "argv": [
+        "-h"
+      ],
+      "env": {
+        "KMERHOSTING_API_KEY": null,
+        "KMERHOSTING_API_URL": "{BASE}",
+        "KMERHOSTING_DOMAIN_SEARCH_URL": "{BASE}"
+      },
+      "responses": [],
+      "expected": {
+        "exit": 1,
+        "stdout": "",
+        "stderr": "Error: Set KMERHOSTING_API_KEY or pass apiKey to KmerHostingClient.\n",
+        "requests": []
+      }
+    },
+    {
+      "name": "option value missing",
+      "argv": [
+        "account",
+        "get",
+        "--base-url"
+      ],
+      "env": {
+        "KMERHOSTING_API_KEY": "kh_live_test",
+        "KMERHOSTING_API_URL": "{BASE}",
+        "KMERHOSTING_DOMAIN_SEARCH_URL": "{BASE}"
+      },
+      "responses": [],
+      "expected": {
+        "exit": 1,
+        "stdout": "",
+        "stderr": "Error: Option --base-url requires a value.\n",
+        "requests": []
+      }
+    },
+    {
+      "name": "option value is another option",
+      "argv": [
+        "--base-url",
+        "--json",
+        "account",
+        "get"
+      ],
+      "env": {
+        "KMERHOSTING_API_KEY": "kh_live_test",
+        "KMERHOSTING_API_URL": "{BASE}",
+        "KMERHOSTING_DOMAIN_SEARCH_URL": "{BASE}"
+      },
+      "responses": [],
+      "expected": {
+        "exit": 1,
+        "stdout": "",
+        "stderr": "Error: Option --base-url requires a value.\n",
+        "requests": []
+      }
+    },
+    {
+      "name": "option value empty",
+      "argv": [
+        "--idempotency-key",
+        "",
+        "account",
+        "get"
+      ],
+      "env": {
+        "KMERHOSTING_API_KEY": "kh_live_test",
+        "KMERHOSTING_API_URL": "{BASE}",
+        "KMERHOSTING_DOMAIN_SEARCH_URL": "{BASE}"
+      },
+      "responses": [],
+      "expected": {
+        "exit": 1,
+        "stdout": "",
+        "stderr": "Error: Option --idempotency-key requires a value.\n",
+        "requests": []
+      }
+    },
+    {
+      "name": "account get",
+      "argv": [
+        "account",
+        "get"
+      ],
+      "env": {
+        "KMERHOSTING_API_KEY": "kh_live_test",
+        "KMERHOSTING_API_URL": "{BASE}",
+        "KMERHOSTING_DOMAIN_SEARCH_URL": "{BASE}"
+      },
+      "responses": [
+        {
+          "status": 200,
+          "headers": {
+            "Content-Type": "application/json"
+          },
+          "body": "{\"data\":{\"1\":\"first\",\"id\":\"acc_1\",\"email\":\"client@example.cm\",\"balance\":0,\"verified\":true,\"roles\":[\"owner\"],\"profile\":{\"country\":\"CM\"},\"deleted_at\":null},\"request_id\":\"req_ok\"}"
+        }
+      ],
+      "expected": {
+        "exit": 0,
+        "stdout": "1: first\nid: acc_1\nemail: client@example.cm\nbalance: 0\nverified: true\nroles: [\"owner\"]\nprofile: {\"country\":\"CM\"}\ndeleted_at: -\n",
+        "stderr": "",
+        "requests": [
+          {
+            "method": "GET",
+            "url": "/v1/account",
+            "accept": "application/json",
+            "authorization": "Bearer kh_live_test",
+            "content_type": null,
+            "idempotency_key": null,
+            "body": null
+          }
+        ]
+      }
+    },
+    {
+      "name": "account get json",
+      "argv": [
+        "account",
+        "get",
+        "--json"
+      ],
+      "env": {
+        "KMERHOSTING_API_KEY": "kh_live_test",
+        "KMERHOSTING_API_URL": "{BASE}",
+        "KMERHOSTING_DOMAIN_SEARCH_URL": "{BASE}"
+      },
+      "responses": [
+        {
+          "status": 200,
+          "headers": {
+            "Content-Type": "application/json"
+          },
+          "body": "{\"data\":{\"id\":\"acc_1\",\"amount\":1,\"big\":1e+21,\"small\":1e-7,\"nested\":{\"list\":[],\"obj\":{}}},\"request_id\":\"req_ok\"}"
+        }
+      ],
+      "expected": {
+        "exit": 0,
+        "stdout": "{\n  \"data\": {\n    \"id\": \"acc_1\",\n    \"amount\": 1,\n    \"big\": 1e+21,\n    \"small\": 1e-7,\n    \"nested\": {\n      \"list\": [],\n      \"obj\": {}\n    }\n  },\n  \"request_id\": \"req_ok\"\n}\n",
+        "stderr": "",
+        "requests": [
+          {
+            "method": "GET",
+            "url": "/v1/account",
+            "accept": "application/json",
+            "authorization": "Bearer kh_live_test",
+            "content_type": null,
+            "idempotency_key": null,
+            "body": null
+          }
+        ]
+      }
+    },
+    {
+      "name": "json flag first and unknown flags",
+      "argv": [
+        "--json",
+        "--verbose",
+        "account",
+        "--color=always",
+        "api-usage"
+      ],
+      "env": {
+        "KMERHOSTING_API_KEY": "kh_live_test",
+        "KMERHOSTING_API_URL": "{BASE}",
+        "KMERHOSTING_DOMAIN_SEARCH_URL": "{BASE}"
+      },
+      "responses": [
+        {
+          "status": 200,
+          "headers": {
+            "Content-Type": "application/json"
+          },
+          "body": "{\"data\":[],\"request_id\":\"req_ok\"}"
+        }
+      ],
+      "expected": {
+        "exit": 0,
+        "stdout": "{\n  \"data\": [],\n  \"request_id\": \"req_ok\"\n}\n",
+        "stderr": "",
+        "requests": [
+          {
+            "method": "GET",
+            "url": "/v1/account/api-usage",
+            "accept": "application/json",
+            "authorization": "Bearer kh_live_test",
+            "content_type": null,
+            "idempotency_key": null,
+            "body": null
+          }
+        ]
+      }
+    },
+    {
+      "name": "switch given a value",
+      "argv": [
+        "account",
+        "get",
+        "--json=false"
+      ],
+      "env": {
+        "KMERHOSTING_API_KEY": "kh_live_test",
+        "KMERHOSTING_API_URL": "{BASE}",
+        "KMERHOSTING_DOMAIN_SEARCH_URL": "{BASE}"
+      },
+      "responses": [
+        {
+          "status": 200,
+          "headers": {
+            "Content-Type": "application/json"
+          },
+          "body": "{\"data\":{\"a\":1},\"request_id\":\"req_ok\"}"
+        }
+      ],
+      "expected": {
+        "exit": 0,
+        "stdout": "{\n  \"data\": {\n    \"a\": 1\n  },\n  \"request_id\": \"req_ok\"\n}\n",
+        "stderr": "",
+        "requests": [
+          {
+            "method": "GET",
+            "url": "/v1/account",
+            "accept": "application/json",
+            "authorization": "Bearer kh_live_test",
+            "content_type": null,
+            "idempotency_key": null,
+            "body": null
+          }
+        ]
+      }
+    },
+    {
+      "name": "account api-usage table",
+      "argv": [
+        "account",
+        "api-usage"
+      ],
+      "env": {
+        "KMERHOSTING_API_KEY": "kh_live_test",
+        "KMERHOSTING_API_URL": "{BASE}",
+        "KMERHOSTING_DOMAIN_SEARCH_URL": "{BASE}"
+      },
+      "responses": [
+        {
+          "status": 200,
+          "headers": {
+            "Content-Type": "application/json"
+          },
+          "body": "{\"data\":[{\"id\":\"svc_1\",\"name\":\"Site vitrine\",\"status\":\"active\",\"price\":12.5,\"tags\":[\"web\",\"cm\"],\"meta\":{\"plan\":\"starter\"}},{\"id\":\"svc_2\",\"name\":\"Boutique en ligne très très longue description qui dépasse\",\"status\":null,\"price\":6000000,\"extra\":true},{\"2\":0.1,\"10\":\"index key\",\"id\":\"svc_😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀\",\"name\":\"\"}],\"request_id\":\"req_ok\"}"
+        }
+      ],
+      "expected": {
+        "exit": 0,
+        "stdout": "id                                name                              status  price    tags          meta                extra  2  \n--------------------------------  --------------------------------  ------  -------  ------------  ------------------  -----  ---\nsvc_1                             Site vitrine                      active  12.5     [\"web\",\"cm\"]  {\"plan\":\"starter\"}  -      -  \nsvc_2                             Boutique en ligne très très long  -       6000000  -             -                   true   -  \nsvc_😀😀😀😀😀😀😀😀😀😀😀😀😀😀                                    -       -        -             -                   -      0.1\n",
+        "stderr": "",
+        "requests": [
+          {
+            "method": "GET",
+            "url": "/v1/account/api-usage",
+            "accept": "application/json",
+            "authorization": "Bearer kh_live_test",
+            "content_type": null,
+            "idempotency_key": null,
+            "body": null
+          }
+        ]
+      }
+    },
+    {
+      "name": "services list empty",
+      "argv": [
+        "services",
+        "list"
+      ],
+      "env": {
+        "KMERHOSTING_API_KEY": "kh_live_test",
+        "KMERHOSTING_API_URL": "{BASE}",
+        "KMERHOSTING_DOMAIN_SEARCH_URL": "{BASE}"
+      },
+      "responses": [
+        {
+          "status": 200,
+          "headers": {
+            "Content-Type": "application/json"
+          },
+          "body": "{\"data\":[],\"request_id\":\"req_ok\"}"
+        }
+      ],
+      "expected": {
+        "exit": 0,
+        "stdout": "No results.\n",
+        "stderr": "",
+        "requests": [
+          {
+            "method": "GET",
+            "url": "/v1/services",
+            "accept": "application/json",
+            "authorization": "Bearer kh_live_test",
+            "content_type": null,
+            "idempotency_key": null,
+            "body": null
+          }
+        ]
+      }
+    },
+    {
+      "name": "services list scalars",
+      "argv": [
+        "services",
+        "list"
+      ],
+      "env": {
+        "KMERHOSTING_API_KEY": "kh_live_test",
+        "KMERHOSTING_API_URL": "{BASE}",
+        "KMERHOSTING_DOMAIN_SEARCH_URL": "{BASE}"
+      },
+      "responses": [
+        {
+          "status": 200,
+          "headers": {
+            "Content-Type": "application/json"
+          },
+          "body": "{\"data\":[\"a\",2,null,true,[1,2],{\"k\":\"v\"}],\"request_id\":\"req_ok\"}"
+        }
+      ],
+      "expected": {
+        "exit": 0,
+        "stdout": "a\n2\n-\ntrue\n[1,2]\n{\"k\":\"v\"}\n",
+        "stderr": "",
+        "requests": [
+          {
+            "method": "GET",
+            "url": "/v1/services",
+            "accept": "application/json",
+            "authorization": "Bearer kh_live_test",
+            "content_type": null,
+            "idempotency_key": null,
+            "body": null
+          }
+        ]
+      }
+    },
+    {
+      "name": "services list nine columns",
+      "argv": [
+        "services",
+        "list"
+      ],
+      "env": {
+        "KMERHOSTING_API_KEY": "kh_live_test",
+        "KMERHOSTING_API_URL": "{BASE}",
+        "KMERHOSTING_DOMAIN_SEARCH_URL": "{BASE}"
+      },
+      "responses": [
+        {
+          "status": 200,
+          "headers": {
+            "Content-Type": "application/json"
+          },
+          "body": "{\"data\":[{\"a\":1,\"b\":2,\"c\":3,\"d\":4,\"e\":5,\"f\":6,\"g\":7,\"h\":8,\"i\":9},{\"averyveryverylongcolumnnamethatgoespast32\":\"x\"}],\"request_id\":\"req_ok\"}"
+        }
+      ],
+      "expected": {
+        "exit": 0,
+        "stdout": "a  b  c  d  e  f  g  h\n-  -  -  -  -  -  -  -\n1  2  3  4  5  6  7  8\n-  -  -  -  -  -  -  -\n",
+        "stderr": "",
+        "requests": [
+          {
+            "method": "GET",
+            "url": "/v1/services",
+            "accept": "application/json",
+            "authorization": "Bearer kh_live_test",
+            "content_type": null,
+            "idempotency_key": null,
+            "body": null
+          }
+        ]
+      }
+    },
+    {
+      "name": "services view encodes the id",
+      "argv": [
+        "services",
+        "view",
+        "a b/c?é"
+      ],
+      "env": {
+        "KMERHOSTING_API_KEY": "kh_live_test",
+        "KMERHOSTING_API_URL": "{BASE}",
+        "KMERHOSTING_DOMAIN_SEARCH_URL": "{BASE}"
+      },
+      "responses": [
+        {
+          "status": 200,
+          "headers": {
+            "Content-Type": "application/json"
+          },
+          "body": "{\"data\":{\"id\":\"a b/c?é\"},\"request_id\":\"req_ok\"}"
+        }
+      ],
+      "expected": {
+        "exit": 0,
+        "stdout": "id: a b/c?é\n",
+        "stderr": "",
+        "requests": [
+          {
+            "method": "GET",
+            "url": "/v1/services/a%20b%2Fc%3F%C3%A9",
+            "accept": "application/json",
+            "authorization": "Bearer kh_live_test",
+            "content_type": null,
+            "idempotency_key": null,
+            "body": null
+          }
+        ]
+      }
+    },
+    {
+      "name": "services get alias",
+      "argv": [
+        "services",
+        "get",
+        "svc_1"
+      ],
+      "env": {
+        "KMERHOSTING_API_KEY": "kh_live_test",
+        "KMERHOSTING_API_URL": "{BASE}",
+        "KMERHOSTING_DOMAIN_SEARCH_URL": "{BASE}"
+      },
+      "responses": [
+        {
+          "status": 200,
+          "headers": {
+            "Content-Type": "application/json"
+          },
+          "body": "{\"data\":\"plain string data\",\"request_id\":\"req_ok\"}"
+        }
+      ],
+      "expected": {
+        "exit": 0,
+        "stdout": "plain string data\n",
+        "stderr": "",
+        "requests": [
+          {
+            "method": "GET",
+            "url": "/v1/services/svc_1",
+            "accept": "application/json",
+            "authorization": "Bearer kh_live_test",
+            "content_type": null,
+            "idempotency_key": null,
+            "body": null
+          }
+        ]
+      }
+    },
+    {
+      "name": "services view missing id",
+      "argv": [
+        "services",
+        "view"
+      ],
+      "env": {
+        "KMERHOSTING_API_KEY": "kh_live_test",
+        "KMERHOSTING_API_URL": "{BASE}",
+        "KMERHOSTING_DOMAIN_SEARCH_URL": "{BASE}"
+      },
+      "responses": [],
+      "expected": {
+        "exit": 1,
+        "stdout": "",
+        "stderr": "Error: Missing service id.\n",
+        "requests": []
+      }
+    },
+    {
+      "name": "domains list number data",
+      "argv": [
+        "domains",
+        "list"
+      ],
+      "env": {
+        "KMERHOSTING_API_KEY": "kh_live_test",
+        "KMERHOSTING_API_URL": "{BASE}",
+        "KMERHOSTING_DOMAIN_SEARCH_URL": "{BASE}"
+      },
+      "responses": [
+        {
+          "status": 200,
+          "headers": {
+            "Content-Type": "application/json"
+          },
+          "body": "{\"data\":42,\"request_id\":\"req_ok\"}"
+        }
+      ],
+      "expected": {
+        "exit": 0,
+        "stdout": "42\n",
+        "stderr": "",
+        "requests": [
+          {
+            "method": "GET",
+            "url": "/v1/domains",
+            "accept": "application/json",
+            "authorization": "Bearer kh_live_test",
+            "content_type": null,
+            "idempotency_key": null,
+            "body": null
+          }
+        ]
+      }
+    },
+    {
+      "name": "domains view null data",
+      "argv": [
+        "domains",
+        "view",
+        "dom_1"
+      ],
+      "env": {
+        "KMERHOSTING_API_KEY": "kh_live_test",
+        "KMERHOSTING_API_URL": "{BASE}",
+        "KMERHOSTING_DOMAIN_SEARCH_URL": "{BASE}"
+      },
+      "responses": [
+        {
+          "status": 200,
+          "headers": {
+            "Content-Type": "application/json"
+          },
+          "body": "{\"data\":null,\"request_id\":\"req_ok\"}"
+        }
+      ],
+      "expected": {
+        "exit": 0,
+        "stdout": "-\n",
+        "stderr": "",
+        "requests": [
+          {
+            "method": "GET",
+            "url": "/v1/domains/dom_1",
+            "accept": "application/json",
+            "authorization": "Bearer kh_live_test",
+            "content_type": null,
+            "idempotency_key": null,
+            "body": null
+          }
+        ]
+      }
+    },
+    {
+      "name": "domains view no data field",
+      "argv": [
+        "domains",
+        "view",
+        "dom_1"
+      ],
+      "env": {
+        "KMERHOSTING_API_KEY": "kh_live_test",
+        "KMERHOSTING_API_URL": "{BASE}",
+        "KMERHOSTING_DOMAIN_SEARCH_URL": "{BASE}"
+      },
+      "responses": [
+        {
+          "status": 200,
+          "headers": {
+            "Content-Type": "application/json"
+          },
+          "body": "{\"request_id\":\"req_x\"}"
+        }
+      ],
+      "expected": {
+        "exit": 0,
+        "stdout": "-\n",
+        "stderr": "",
+        "requests": [
+          {
+            "method": "GET",
+            "url": "/v1/domains/dom_1",
+            "accept": "application/json",
+            "authorization": "Bearer kh_live_test",
+            "content_type": null,
+            "idempotency_key": null,
+            "body": null
+          }
+        ]
+      }
+    },
+    {
+      "name": "dns list",
+      "argv": [
+        "domains",
+        "dns",
+        "list",
+        "dom_1"
+      ],
+      "env": {
+        "KMERHOSTING_API_KEY": "kh_live_test",
+        "KMERHOSTING_API_URL": "{BASE}",
+        "KMERHOSTING_DOMAIN_SEARCH_URL": "{BASE}"
+      },
+      "responses": [
+        {
+          "status": 200,
+          "headers": {
+            "Content-Type": "application/json"
+          },
+          "body": "{\"data\":[{\"id\":\"rec_1\",\"type\":\"A\",\"name\":\"@\",\"content\":\"203.0.113.10\",\"ttl\":300}],\"request_id\":\"req_ok\"}"
+        }
+      ],
+      "expected": {
+        "exit": 0,
+        "stdout": "id     type  name  content       ttl\n-----  ----  ----  ------------  ---\nrec_1  A     @     203.0.113.10  300\n",
+        "stderr": "",
+        "requests": [
+          {
+            "method": "GET",
+            "url": "/v1/domains/dom_1/dns",
+            "accept": "application/json",
+            "authorization": "Bearer kh_live_test",
+            "content_type": null,
+            "idempotency_key": null,
+            "body": null
+          }
+        ]
+      }
+    },
+    {
+      "name": "dns create",
+      "argv": [
+        "domains",
+        "dns",
+        "create",
+        "dom_1",
+        "{\"type\":\"A\",\"name\":\"@\",\"ttl\":300.0,\"10\":1,\"2\":2,\"priority\":1e2}",
+        "--idempotency-key",
+        "fixed-key"
+      ],
+      "env": {
+        "KMERHOSTING_API_KEY": "kh_live_test",
+        "KMERHOSTING_API_URL": "{BASE}",
+        "KMERHOSTING_DOMAIN_SEARCH_URL": "{BASE}"
+      },
+      "responses": [
+        {
+          "status": 201,
+          "headers": {
+            "Content-Type": "application/json"
+          },
+          "body": "{\"data\":{\"id\":\"rec_2\"},\"request_id\":\"req_c\"}"
+        }
+      ],
+      "expected": {
+        "exit": 0,
+        "stdout": "id: rec_2\n",
+        "stderr": "",
+        "requests": [
+          {
+            "method": "POST",
+            "url": "/v1/domains/dom_1/dns",
+            "accept": "application/json",
+            "authorization": "Bearer kh_live_test",
+            "content_type": "application/json",
+            "idempotency_key": "fixed-key",
+            "body": "{\"2\":2,\"10\":1,\"type\":\"A\",\"name\":\"@\",\"ttl\":300,\"priority\":100}"
+          }
+        ]
+      }
+    },
+    {
+      "name": "dns create invalid json",
+      "argv": [
+        "domains",
+        "dns",
+        "create",
+        "dom_1",
+        "{nope"
+      ],
+      "env": {
+        "KMERHOSTING_API_KEY": "kh_live_test",
+        "KMERHOSTING_API_URL": "{BASE}",
+        "KMERHOSTING_DOMAIN_SEARCH_URL": "{BASE}"
+      },
+      "responses": [],
+      "expected": {
+        "exit": 1,
+        "stdout": "",
+        "stderr": "Error: DNS record must be a JSON object.\n",
+        "requests": []
+      }
+    },
+    {
+      "name": "dns create array json",
+      "argv": [
+        "domains",
+        "dns",
+        "create",
+        "dom_1",
+        "[1,2]"
+      ],
+      "env": {
+        "KMERHOSTING_API_KEY": "kh_live_test",
+        "KMERHOSTING_API_URL": "{BASE}",
+        "KMERHOSTING_DOMAIN_SEARCH_URL": "{BASE}"
+      },
+      "responses": [],
+      "expected": {
+        "exit": 1,
+        "stdout": "",
+        "stderr": "Error: DNS record must be a JSON object.\n",
+        "requests": []
+      }
+    },
+    {
+      "name": "dns create null json",
+      "argv": [
+        "domains",
+        "dns",
+        "create",
+        "dom_1",
+        "null"
+      ],
+      "env": {
+        "KMERHOSTING_API_KEY": "kh_live_test",
+        "KMERHOSTING_API_URL": "{BASE}",
+        "KMERHOSTING_DOMAIN_SEARCH_URL": "{BASE}"
+      },
+      "responses": [],
+      "expected": {
+        "exit": 1,
+        "stdout": "",
+        "stderr": "Error: DNS record must be a JSON object.\n",
+        "requests": []
+      }
+    },
+    {
+      "name": "dns create missing json",
+      "argv": [
+        "domains",
+        "dns",
+        "create",
+        "dom_1"
+      ],
+      "env": {
+        "KMERHOSTING_API_KEY": "kh_live_test",
+        "KMERHOSTING_API_URL": "{BASE}",
+        "KMERHOSTING_DOMAIN_SEARCH_URL": "{BASE}"
+      },
+      "responses": [],
+      "expected": {
+        "exit": 1,
+        "stdout": "",
+        "stderr": "Error: Missing DNS record JSON.\n",
+        "requests": []
+      }
+    },
+    {
+      "name": "dns update",
+      "argv": [
+        "domains",
+        "dns",
+        "update",
+        "dom_1",
+        "rec 1",
+        "{\"content\":\"203.0.113.11\"}"
+      ],
+      "env": {
+        "KMERHOSTING_API_KEY": "kh_live_test",
+        "KMERHOSTING_API_URL": "{BASE}",
+        "KMERHOSTING_DOMAIN_SEARCH_URL": "{BASE}"
+      },
+      "responses": [
+        {
+          "status": 200,
+          "headers": {
+            "Content-Type": "application/json"
+          },
+          "body": "{\"data\":{\"id\":\"rec 1\"},\"request_id\":\"req_ok\"}"
+        }
+      ],
+      "expected": {
+        "exit": 0,
+        "stdout": "id: rec 1\n",
+        "stderr": "",
+        "requests": [
+          {
+            "method": "PUT",
+            "url": "/v1/domains/dom_1/dns/rec%201",
+            "accept": "application/json",
+            "authorization": "Bearer kh_live_test",
+            "content_type": "application/json",
+            "idempotency_key": "<uuid>",
+            "body": "{\"content\":\"203.0.113.11\"}"
+          }
+        ]
+      }
+    },
+    {
+      "name": "dns update missing json",
+      "argv": [
+        "domains",
+        "dns",
+        "update",
+        "dom_1",
+        "rec_1"
+      ],
+      "env": {
+        "KMERHOSTING_API_KEY": "kh_live_test",
+        "KMERHOSTING_API_URL": "{BASE}",
+        "KMERHOSTING_DOMAIN_SEARCH_URL": "{BASE}"
+      },
+      "responses": [],
+      "expected": {
+        "exit": 1,
+        "stdout": "",
+        "stderr": "Error: Missing DNS record JSON.\n",
+        "requests": []
+      }
+    },
+    {
+      "name": "dns delete refused",
+      "argv": [
+        "domains",
+        "dns",
+        "delete",
+        "dom_1",
+        "rec_1"
+      ],
+      "env": {
+        "KMERHOSTING_API_KEY": "kh_live_test",
+        "KMERHOSTING_API_URL": "{BASE}",
+        "KMERHOSTING_DOMAIN_SEARCH_URL": "{BASE}"
+      },
+      "responses": [],
+      "expected": {
+        "exit": 1,
+        "stdout": "",
+        "stderr": "Error: Refusing destructive action \"delete DNS record\" for rec_1. Re-run with --yes.\n",
+        "requests": []
+      }
+    },
+    {
+      "name": "dns delete confirmed",
+      "argv": [
+        "domains",
+        "dns",
+        "delete",
+        "dom_1",
+        "rec_1",
+        "--yes",
+        "--idempotency-key=del-1"
+      ],
+      "env": {
+        "KMERHOSTING_API_KEY": "kh_live_test",
+        "KMERHOSTING_API_URL": "{BASE}",
+        "KMERHOSTING_DOMAIN_SEARCH_URL": "{BASE}"
+      },
+      "responses": [
+        {
+          "status": 204,
+          "headers": {},
+          "body": ""
+        }
+      ],
+      "expected": {
+        "exit": 1,
+        "stdout": "",
+        "stderr": "Error: Cannot read properties of undefined (reading 'data')\n",
+        "requests": [
+          {
+            "method": "DELETE",
+            "url": "/v1/domains/dom_1/dns/rec_1",
+            "accept": "application/json",
+            "authorization": "Bearer kh_live_test",
+            "content_type": null,
+            "idempotency_key": "del-1",
+            "body": null
+          }
+        ]
+      }
+    },
+    {
+      "name": "dns delete confirmed json",
+      "argv": [
+        "domains",
+        "dns",
+        "delete",
+        "dom_1",
+        "rec_1",
+        "--yes",
+        "--json"
+      ],
+      "env": {
+        "KMERHOSTING_API_KEY": "kh_live_test",
+        "KMERHOSTING_API_URL": "{BASE}",
+        "KMERHOSTING_DOMAIN_SEARCH_URL": "{BASE}"
+      },
+      "responses": [
+        {
+          "status": 204,
+          "headers": {},
+          "body": ""
+        }
+      ],
+      "expected": {
+        "exit": 0,
+        "stdout": "undefined\n",
+        "stderr": "",
+        "requests": [
+          {
+            "method": "DELETE",
+            "url": "/v1/domains/dom_1/dns/rec_1",
+            "accept": "application/json",
+            "authorization": "Bearer kh_live_test",
+            "content_type": null,
+            "idempotency_key": "<uuid>",
+            "body": null
+          }
+        ]
+      }
+    },
+    {
+      "name": "dns unknown command",
+      "argv": [
+        "domains",
+        "dns",
+        "move",
+        "dom_1"
+      ],
+      "env": {
+        "KMERHOSTING_API_KEY": "kh_live_test",
+        "KMERHOSTING_API_URL": "{BASE}",
+        "KMERHOSTING_DOMAIN_SEARCH_URL": "{BASE}"
+      },
+      "responses": [],
+      "expected": {
+        "exit": 1,
+        "stdout": "",
+        "stderr": "Error: Unknown domains dns command.\n",
+        "requests": []
+      }
+    },
+    {
+      "name": "dns missing domain id",
+      "argv": [
+        "domains",
+        "dns",
+        "move"
+      ],
+      "env": {
+        "KMERHOSTING_API_KEY": "kh_live_test",
+        "KMERHOSTING_API_URL": "{BASE}",
+        "KMERHOSTING_DOMAIN_SEARCH_URL": "{BASE}"
+      },
+      "responses": [],
+      "expected": {
+        "exit": 1,
+        "stdout": "",
+        "stderr": "Error: Missing domain id.\n",
+        "requests": []
+      }
+    },
+    {
+      "name": "domains auto-renew on",
+      "argv": [
+        "domains",
+        "auto-renew",
+        "dom_1",
+        "on"
+      ],
+      "env": {
+        "KMERHOSTING_API_KEY": "kh_live_test",
+        "KMERHOSTING_API_URL": "{BASE}",
+        "KMERHOSTING_DOMAIN_SEARCH_URL": "{BASE}"
+      },
+      "responses": [
+        {
+          "status": 200,
+          "headers": {
+            "Content-Type": "application/json"
+          },
+          "body": "{\"data\":{\"auto_renew\":true},\"request_id\":\"req_ok\"}"
+        }
+      ],
+      "expected": {
+        "exit": 0,
+        "stdout": "auto_renew: true\n",
+        "stderr": "",
+        "requests": [
+          {
+            "method": "PUT",
+            "url": "/v1/domains/dom_1/auto-renew",
+            "accept": "application/json",
+            "authorization": "Bearer kh_live_test",
+            "content_type": "application/json",
+            "idempotency_key": "<uuid>",
+            "body": "{\"enabled\":true}"
+          }
+        ]
+      }
+    },
+    {
+      "name": "domains auto-renew bad state",
+      "argv": [
+        "domains",
+        "auto-renew",
+        "dom_1",
+        "yes"
+      ],
+      "env": {
+        "KMERHOSTING_API_KEY": "kh_live_test",
+        "KMERHOSTING_API_URL": "{BASE}",
+        "KMERHOSTING_DOMAIN_SEARCH_URL": "{BASE}"
+      },
+      "responses": [],
+      "expected": {
+        "exit": 1,
+        "stdout": "",
+        "stderr": "Error: Domain auto-renew must be on or off.\n",
+        "requests": []
+      }
+    },
+    {
+      "name": "domains auto-renew missing state",
+      "argv": [
+        "domains",
+        "auto-renew",
+        "dom_1"
+      ],
+      "env": {
+        "KMERHOSTING_API_KEY": "kh_live_test",
+        "KMERHOSTING_API_URL": "{BASE}",
+        "KMERHOSTING_DOMAIN_SEARCH_URL": "{BASE}"
+      },
+      "responses": [],
+      "expected": {
+        "exit": 1,
+        "stdout": "",
+        "stderr": "Error: Missing on or off.\n",
+        "requests": []
+      }
+    },
+    {
+      "name": "domains nameservers none",
+      "argv": [
+        "domains",
+        "nameservers",
+        "dom_1"
+      ],
+      "env": {
+        "KMERHOSTING_API_KEY": "kh_live_test",
+        "KMERHOSTING_API_URL": "{BASE}",
+        "KMERHOSTING_DOMAIN_SEARCH_URL": "{BASE}"
+      },
+      "responses": [],
+      "expected": {
+        "exit": 1,
+        "stdout": "",
+        "stderr": "Error: Provide at least one nameserver.\n",
+        "requests": []
+      }
+    },
+    {
+      "name": "domains nameservers",
+      "argv": [
+        "domains",
+        "nameservers",
+        "dom_1",
+        "ns1.kmerhosting.com",
+        "ns2.kmerhosting.com"
+      ],
+      "env": {
+        "KMERHOSTING_API_KEY": "kh_live_test",
+        "KMERHOSTING_API_URL": "{BASE}",
+        "KMERHOSTING_DOMAIN_SEARCH_URL": "{BASE}"
+      },
+      "responses": [
+        {
+          "status": 200,
+          "headers": {
+            "Content-Type": "application/json"
+          },
+          "body": "{\"data\":{\"nameServers\":[\"ns1.kmerhosting.com\",\"ns2.kmerhosting.com\"]},\"request_id\":\"req_ok\"}"
+        }
+      ],
+      "expected": {
+        "exit": 0,
+        "stdout": "nameServers: [\"ns1.kmerhosting.com\",\"ns2.kmerhosting.com\"]\n",
+        "stderr": "",
+        "requests": [
+          {
+            "method": "PUT",
+            "url": "/v1/domains/dom_1/nameservers",
+            "accept": "application/json",
+            "authorization": "Bearer kh_live_test",
+            "content_type": "application/json",
+            "idempotency_key": "<uuid>",
+            "body": "{\"nameServers\":[\"ns1.kmerhosting.com\",\"ns2.kmerhosting.com\"]}"
+          }
+        ]
+      }
+    },
+    {
+      "name": "email services",
+      "argv": [
+        "email",
+        "services"
+      ],
+      "env": {
+        "KMERHOSTING_API_KEY": "kh_live_test",
+        "KMERHOSTING_API_URL": "{BASE}",
+        "KMERHOSTING_DOMAIN_SEARCH_URL": "{BASE}"
+      },
+      "responses": [
+        {
+          "status": 200,
+          "headers": {
+            "Content-Type": "application/json"
+          },
+          "body": "{\"data\":[{\"id\":\"em_1\",\"domain\":\"example.cm\"}],\"request_id\":\"req_ok\"}"
+        }
+      ],
+      "expected": {
+        "exit": 0,
+        "stdout": "id    domain    \n----  ----------\nem_1  example.cm\n",
+        "stderr": "",
+        "requests": [
+          {
+            "method": "GET",
+            "url": "/v1/email/services",
+            "accept": "application/json",
+            "authorization": "Bearer kh_live_test",
+            "content_type": null,
+            "idempotency_key": null,
+            "body": null
+          }
+        ]
+      }
+    },
+    {
+      "name": "email provision",
+      "argv": [
+        "email",
+        "provision",
+        "em_1"
+      ],
+      "env": {
+        "KMERHOSTING_API_KEY": "kh_live_test",
+        "KMERHOSTING_API_URL": "{BASE}",
+        "KMERHOSTING_DOMAIN_SEARCH_URL": "{BASE}"
+      },
+      "responses": [
+        {
+          "status": 200,
+          "headers": {
+            "Content-Type": "application/json"
+          },
+          "body": "{\"data\":{\"provisioned\":true},\"request_id\":\"req_ok\"}"
+        }
+      ],
+      "expected": {
+        "exit": 0,
+        "stdout": "provisioned: true\n",
+        "stderr": "",
+        "requests": [
+          {
+            "method": "POST",
+            "url": "/v1/email/services/em_1/provision",
+            "accept": "application/json",
+            "authorization": "Bearer kh_live_test",
+            "content_type": "application/json",
+            "idempotency_key": "<uuid>",
+            "body": "{}"
+          }
+        ]
+      }
+    },
+    {
+      "name": "email dns-sync",
+      "argv": [
+        "email",
+        "dns-sync",
+        "em_1"
+      ],
+      "env": {
+        "KMERHOSTING_API_KEY": "kh_live_test",
+        "KMERHOSTING_API_URL": "{BASE}",
+        "KMERHOSTING_DOMAIN_SEARCH_URL": "{BASE}"
+      },
+      "responses": [
+        {
+          "status": 200,
+          "headers": {
+            "Content-Type": "application/json"
+          },
+          "body": "{\"data\":{\"synced\":3},\"request_id\":\"req_ok\"}"
+        }
+      ],
+      "expected": {
+        "exit": 0,
+        "stdout": "synced: 3\n",
+        "stderr": "",
+        "requests": [
+          {
+            "method": "POST",
+            "url": "/v1/email/services/em_1/dns/sync",
+            "accept": "application/json",
+            "authorization": "Bearer kh_live_test",
+            "content_type": "application/json",
+            "idempotency_key": "<uuid>",
+            "body": "{}"
+          }
+        ]
+      }
+    },
+    {
+      "name": "email provision missing id",
+      "argv": [
+        "email",
+        "provision"
+      ],
+      "env": {
+        "KMERHOSTING_API_KEY": "kh_live_test",
+        "KMERHOSTING_API_URL": "{BASE}",
+        "KMERHOSTING_DOMAIN_SEARCH_URL": "{BASE}"
+      },
+      "responses": [],
+      "expected": {
+        "exit": 1,
+        "stdout": "",
+        "stderr": "Error: Missing email service id.\n",
+        "requests": []
+      }
+    },
+    {
+      "name": "hosting services",
+      "argv": [
+        "hosting",
+        "services"
+      ],
+      "env": {
+        "KMERHOSTING_API_KEY": "kh_live_test",
+        "KMERHOSTING_API_URL": "{BASE}",
+        "KMERHOSTING_DOMAIN_SEARCH_URL": "{BASE}"
+      },
+      "responses": [
+        {
+          "status": 200,
+          "headers": {
+            "Content-Type": "application/json"
+          },
+          "body": "{\"data\":[],\"request_id\":\"req_ok\"}"
+        }
+      ],
+      "expected": {
+        "exit": 0,
+        "stdout": "No results.\n",
+        "stderr": "",
+        "requests": [
+          {
+            "method": "GET",
+            "url": "/v1/hosting/services",
+            "accept": "application/json",
+            "authorization": "Bearer kh_live_test",
+            "content_type": null,
+            "idempotency_key": null,
+            "body": null
+          }
+        ]
+      }
+    },
+    {
+      "name": "hosting stats",
+      "argv": [
+        "hosting",
+        "stats",
+        "h_1"
+      ],
+      "env": {
+        "KMERHOSTING_API_KEY": "kh_live_test",
+        "KMERHOSTING_API_URL": "{BASE}",
+        "KMERHOSTING_DOMAIN_SEARCH_URL": "{BASE}"
+      },
+      "responses": [
+        {
+          "status": 200,
+          "headers": {
+            "Content-Type": "application/json"
+          },
+          "body": "{\"data\":{\"disk_mb\":120.5,\"bandwidth_mb\":0},\"request_id\":\"req_ok\"}"
+        }
+      ],
+      "expected": {
+        "exit": 0,
+        "stdout": "disk_mb: 120.5\nbandwidth_mb: 0\n",
+        "stderr": "",
+        "requests": [
+          {
+            "method": "GET",
+            "url": "/v1/hosting/services/h_1/stats",
+            "accept": "application/json",
+            "authorization": "Bearer kh_live_test",
+            "content_type": null,
+            "idempotency_key": null,
+            "body": null
+          }
+        ]
+      }
+    },
+    {
+      "name": "hosting panel-access default target",
+      "argv": [
+        "hosting",
+        "panel-access",
+        "h_1"
+      ],
+      "env": {
+        "KMERHOSTING_API_KEY": "kh_live_test",
+        "KMERHOSTING_API_URL": "{BASE}",
+        "KMERHOSTING_DOMAIN_SEARCH_URL": "{BASE}"
+      },
+      "responses": [
+        {
+          "status": 200,
+          "headers": {
+            "Content-Type": "application/json"
+          },
+          "body": "{\"data\":{\"url\":\"https://panel.example.test/sso\"},\"request_id\":\"req_ok\"}"
+        }
+      ],
+      "expected": {
+        "exit": 0,
+        "stdout": "url: https://panel.example.test/sso\n",
+        "stderr": "",
+        "requests": [
+          {
+            "method": "POST",
+            "url": "/v1/hosting/services/h_1/panel-access",
+            "accept": "application/json",
+            "authorization": "Bearer kh_live_test",
+            "content_type": "application/json",
+            "idempotency_key": "<uuid>",
+            "body": "{\"target\":\"panel\"}"
+          }
+        ]
+      }
+    },
+    {
+      "name": "hosting panel-access filemanager",
+      "argv": [
+        "hosting",
+        "panel-access",
+        "h_1",
+        "--target",
+        "filemanager"
+      ],
+      "env": {
+        "KMERHOSTING_API_KEY": "kh_live_test",
+        "KMERHOSTING_API_URL": "{BASE}",
+        "KMERHOSTING_DOMAIN_SEARCH_URL": "{BASE}"
+      },
+      "responses": [
+        {
+          "status": 200,
+          "headers": {
+            "Content-Type": "application/json"
+          },
+          "body": "{\"data\":{\"url\":\"https://panel.example.test/fm\"},\"request_id\":\"req_ok\"}"
+        }
+      ],
+      "expected": {
+        "exit": 0,
+        "stdout": "url: https://panel.example.test/fm\n",
+        "stderr": "",
+        "requests": [
+          {
+            "method": "POST",
+            "url": "/v1/hosting/services/h_1/panel-access",
+            "accept": "application/json",
+            "authorization": "Bearer kh_live_test",
+            "content_type": "application/json",
+            "idempotency_key": "<uuid>",
+            "body": "{\"target\":\"filemanager\"}"
+          }
+        ]
+      }
+    },
+    {
+      "name": "hosting panel-access empty target",
+      "argv": [
+        "hosting",
+        "panel-access",
+        "h_1",
+        "--target="
+      ],
+      "env": {
+        "KMERHOSTING_API_KEY": "kh_live_test",
+        "KMERHOSTING_API_URL": "{BASE}",
+        "KMERHOSTING_DOMAIN_SEARCH_URL": "{BASE}"
+      },
+      "responses": [
+        {
+          "status": 200,
+          "headers": {
+            "Content-Type": "application/json"
+          },
+          "body": "{\"data\":{\"url\":\"x\"},\"request_id\":\"req_ok\"}"
+        }
+      ],
+      "expected": {
+        "exit": 0,
+        "stdout": "url: x\n",
+        "stderr": "",
+        "requests": [
+          {
+            "method": "POST",
+            "url": "/v1/hosting/services/h_1/panel-access",
+            "accept": "application/json",
+            "authorization": "Bearer kh_live_test",
+            "content_type": "application/json",
+            "idempotency_key": "<uuid>",
+            "body": "{\"target\":\"\"}"
+          }
+        ]
+      }
+    },
+    {
+      "name": "hosting panel-access bad target",
+      "argv": [
+        "hosting",
+        "panel-access",
+        "--target",
+        "ssh"
+      ],
+      "env": {
+        "KMERHOSTING_API_KEY": "kh_live_test",
+        "KMERHOSTING_API_URL": "{BASE}",
+        "KMERHOSTING_DOMAIN_SEARCH_URL": "{BASE}"
+      },
+      "responses": [],
+      "expected": {
+        "exit": 1,
+        "stdout": "",
+        "stderr": "Error: --target must be panel or filemanager.\n",
+        "requests": []
+      }
+    },
+    {
+      "name": "lxc list",
+      "argv": [
+        "lxc",
+        "list"
+      ],
+      "env": {
+        "KMERHOSTING_API_KEY": "kh_live_test",
+        "KMERHOSTING_API_URL": "{BASE}",
+        "KMERHOSTING_DOMAIN_SEARCH_URL": "{BASE}"
+      },
+      "responses": [
+        {
+          "status": 200,
+          "headers": {
+            "Content-Type": "application/json"
+          },
+          "body": "{\"data\":[{\"id\":\"lxc_1\",\"hostname\":\"web\",\"status\":\"running\",\"cpu\":0.25}],\"request_id\":\"req_ok\"}"
+        }
+      ],
+      "expected": {
+        "exit": 0,
+        "stdout": "id     hostname  status   cpu \n-----  --------  -------  ----\nlxc_1  web       running  0.25\n",
+        "stderr": "",
+        "requests": [
+          {
+            "method": "GET",
+            "url": "/v1/lxc/instances",
+            "accept": "application/json",
+            "authorization": "Bearer kh_live_test",
+            "content_type": null,
+            "idempotency_key": null,
+            "body": null
+          }
+        ]
+      }
+    },
+    {
+      "name": "lxc view",
+      "argv": [
+        "lxc",
+        "view",
+        "lxc_1"
+      ],
+      "env": {
+        "KMERHOSTING_API_KEY": "kh_live_test",
+        "KMERHOSTING_API_URL": "{BASE}",
+        "KMERHOSTING_DOMAIN_SEARCH_URL": "{BASE}"
+      },
+      "responses": [
+        {
+          "status": 200,
+          "headers": {
+            "Content-Type": "application/json"
+          },
+          "body": "{\"data\":{\"id\":\"lxc_1\"},\"request_id\":\"req_ok\"}"
+        }
+      ],
+      "expected": {
+        "exit": 0,
+        "stdout": "id: lxc_1\n",
+        "stderr": "",
+        "requests": [
+          {
+            "method": "GET",
+            "url": "/v1/lxc/instances/lxc_1",
+            "accept": "application/json",
+            "authorization": "Bearer kh_live_test",
+            "content_type": null,
+            "idempotency_key": null,
+            "body": null
+          }
+        ]
+      }
+    },
+    {
+      "name": "lxc metrics",
+      "argv": [
+        "lxc",
+        "metrics",
+        "lxc_1"
+      ],
+      "env": {
+        "KMERHOSTING_API_KEY": "kh_live_test",
+        "KMERHOSTING_API_URL": "{BASE}",
+        "KMERHOSTING_DOMAIN_SEARCH_URL": "{BASE}"
+      },
+      "responses": [
+        {
+          "status": 200,
+          "headers": {
+            "Content-Type": "application/json"
+          },
+          "body": "{\"data\":{\"cpu\":[0.1,0.2],\"memory\":[]},\"request_id\":\"req_ok\"}"
+        }
+      ],
+      "expected": {
+        "exit": 0,
+        "stdout": "cpu: [0.1,0.2]\nmemory: []\n",
+        "stderr": "",
+        "requests": [
+          {
+            "method": "GET",
+            "url": "/v1/lxc/instances/lxc_1/metrics",
+            "accept": "application/json",
+            "authorization": "Bearer kh_live_test",
+            "content_type": null,
+            "idempotency_key": null,
+            "body": null
+          }
+        ]
+      }
+    },
+    {
+      "name": "lxc action stop refused",
+      "argv": [
+        "lxc",
+        "action",
+        "lxc_1",
+        "stop"
+      ],
+      "env": {
+        "KMERHOSTING_API_KEY": "kh_live_test",
+        "KMERHOSTING_API_URL": "{BASE}",
+        "KMERHOSTING_DOMAIN_SEARCH_URL": "{BASE}"
+      },
+      "responses": [],
+      "expected": {
+        "exit": 1,
+        "stdout": "",
+        "stderr": "Error: Refusing destructive action \"stop\" for lxc_1. Re-run with --yes.\n",
+        "requests": []
+      }
+    },
+    {
+      "name": "lxc action stop missing id",
+      "argv": [
+        "lxc",
+        "action",
+        "",
+        "stop"
+      ],
+      "env": {
+        "KMERHOSTING_API_KEY": "kh_live_test",
+        "KMERHOSTING_API_URL": "{BASE}",
+        "KMERHOSTING_DOMAIN_SEARCH_URL": "{BASE}"
+      },
+      "responses": [],
+      "expected": {
+        "exit": 1,
+        "stdout": "",
+        "stderr": "Error: Missing LXC instance id.\n",
+        "requests": []
+      }
+    },
+    {
+      "name": "lxc action freeze",
+      "argv": [
+        "lxc",
+        "action",
+        "lxc_1",
+        "freeze"
+      ],
+      "env": {
+        "KMERHOSTING_API_KEY": "kh_live_test",
+        "KMERHOSTING_API_URL": "{BASE}",
+        "KMERHOSTING_DOMAIN_SEARCH_URL": "{BASE}"
+      },
+      "responses": [
+        {
+          "status": 200,
+          "headers": {
+            "Content-Type": "application/json"
+          },
+          "body": "{\"data\":{\"queued\":true},\"request_id\":\"req_ok\"}"
+        }
+      ],
+      "expected": {
+        "exit": 0,
+        "stdout": "queued: true\n",
+        "stderr": "",
+        "requests": [
+          {
+            "method": "POST",
+            "url": "/v1/lxc/instances/lxc_1/actions",
+            "accept": "application/json",
+            "authorization": "Bearer kh_live_test",
+            "content_type": "application/json",
+            "idempotency_key": "<uuid>",
+            "body": "{\"action\":\"freeze\"}"
+          }
+        ]
+      }
+    },
+    {
+      "name": "lxc action invalid",
+      "argv": [
+        "lxc",
+        "action",
+        "lxc_1",
+        "reboot"
+      ],
+      "env": {
+        "KMERHOSTING_API_KEY": "kh_live_test",
+        "KMERHOSTING_API_URL": "{BASE}",
+        "KMERHOSTING_DOMAIN_SEARCH_URL": "{BASE}"
+      },
+      "responses": [],
+      "expected": {
+        "exit": 1,
+        "stdout": "",
+        "stderr": "Error: LXC action must be start, stop, restart, or freeze.\n",
+        "requests": []
+      }
+    },
+    {
+      "name": "lxc action missing action",
+      "argv": [
+        "lxc",
+        "action",
+        "lxc_1"
+      ],
+      "env": {
+        "KMERHOSTING_API_KEY": "kh_live_test",
+        "KMERHOSTING_API_URL": "{BASE}",
+        "KMERHOSTING_DOMAIN_SEARCH_URL": "{BASE}"
+      },
+      "responses": [],
+      "expected": {
+        "exit": 1,
+        "stdout": "",
+        "stderr": "Error: Missing LXC action.\n",
+        "requests": []
+      }
+    },
+    {
+      "name": "lxc snapshots list",
+      "argv": [
+        "lxc",
+        "snapshots",
+        "list",
+        "lxc_1"
+      ],
+      "env": {
+        "KMERHOSTING_API_KEY": "kh_live_test",
+        "KMERHOSTING_API_URL": "{BASE}",
+        "KMERHOSTING_DOMAIN_SEARCH_URL": "{BASE}"
+      },
+      "responses": [
+        {
+          "status": 200,
+          "headers": {
+            "Content-Type": "application/json"
+          },
+          "body": "{\"data\":[],\"request_id\":\"req_ok\"}"
+        }
+      ],
+      "expected": {
+        "exit": 0,
+        "stdout": "No results.\n",
+        "stderr": "",
+        "requests": [
+          {
+            "method": "GET",
+            "url": "/v1/lxc/instances/lxc_1/snapshots",
+            "accept": "application/json",
+            "authorization": "Bearer kh_live_test",
+            "content_type": null,
+            "idempotency_key": null,
+            "body": null
+          }
+        ]
+      }
+    },
+    {
+      "name": "lxc snapshots create",
+      "argv": [
+        "lxc",
+        "snapshots",
+        "create",
+        "lxc_1",
+        "before-upgrade"
+      ],
+      "env": {
+        "KMERHOSTING_API_KEY": "kh_live_test",
+        "KMERHOSTING_API_URL": "{BASE}",
+        "KMERHOSTING_DOMAIN_SEARCH_URL": "{BASE}"
+      },
+      "responses": [
+        {
+          "status": 200,
+          "headers": {
+            "Content-Type": "application/json"
+          },
+          "body": "{\"data\":{\"name\":\"before-upgrade\"},\"request_id\":\"req_ok\"}"
+        }
+      ],
+      "expected": {
+        "exit": 0,
+        "stdout": "name: before-upgrade\n",
+        "stderr": "",
+        "requests": [
+          {
+            "method": "POST",
+            "url": "/v1/lxc/instances/lxc_1/snapshots",
+            "accept": "application/json",
+            "authorization": "Bearer kh_live_test",
+            "content_type": "application/json",
+            "idempotency_key": "<uuid>",
+            "body": "{\"action\":\"create\",\"name\":\"before-upgrade\"}"
+          }
+        ]
+      }
+    },
+    {
+      "name": "lxc snapshots delete refused",
+      "argv": [
+        "lxc",
+        "snapshots",
+        "delete",
+        "lxc_1",
+        "snap"
+      ],
+      "env": {
+        "KMERHOSTING_API_KEY": "kh_live_test",
+        "KMERHOSTING_API_URL": "{BASE}",
+        "KMERHOSTING_DOMAIN_SEARCH_URL": "{BASE}"
+      },
+      "responses": [],
+      "expected": {
+        "exit": 1,
+        "stdout": "",
+        "stderr": "Error: Refusing destructive action \"snapshot delete\" for snap. Re-run with --yes.\n",
+        "requests": []
+      }
+    },
+    {
+      "name": "lxc snapshots restore confirmed",
+      "argv": [
+        "lxc",
+        "snapshots",
+        "restore",
+        "lxc_1",
+        "snap",
+        "--yes"
+      ],
+      "env": {
+        "KMERHOSTING_API_KEY": "kh_live_test",
+        "KMERHOSTING_API_URL": "{BASE}",
+        "KMERHOSTING_DOMAIN_SEARCH_URL": "{BASE}"
+      },
+      "responses": [
+        {
+          "status": 200,
+          "headers": {
+            "Content-Type": "application/json"
+          },
+          "body": "{\"data\":{\"restored\":true},\"request_id\":\"req_ok\"}"
+        }
+      ],
+      "expected": {
+        "exit": 0,
+        "stdout": "restored: true\n",
+        "stderr": "",
+        "requests": [
+          {
+            "method": "POST",
+            "url": "/v1/lxc/instances/lxc_1/snapshots",
+            "accept": "application/json",
+            "authorization": "Bearer kh_live_test",
+            "content_type": "application/json",
+            "idempotency_key": "<uuid>",
+            "body": "{\"action\":\"restore\",\"name\":\"snap\"}"
+          }
+        ]
+      }
+    },
+    {
+      "name": "lxc snapshots unknown",
+      "argv": [
+        "lxc",
+        "snapshots",
+        "rename",
+        "lxc_1",
+        "snap"
+      ],
+      "env": {
+        "KMERHOSTING_API_KEY": "kh_live_test",
+        "KMERHOSTING_API_URL": "{BASE}",
+        "KMERHOSTING_DOMAIN_SEARCH_URL": "{BASE}"
+      },
+      "responses": [],
+      "expected": {
+        "exit": 1,
+        "stdout": "",
+        "stderr": "Error: Snapshot command must be list, create, delete, or restore.\n",
+        "requests": []
+      }
+    },
+    {
+      "name": "lxc snapshots missing name",
+      "argv": [
+        "lxc",
+        "snapshots",
+        "create",
+        "lxc_1"
+      ],
+      "env": {
+        "KMERHOSTING_API_KEY": "kh_live_test",
+        "KMERHOSTING_API_URL": "{BASE}",
+        "KMERHOSTING_DOMAIN_SEARCH_URL": "{BASE}"
+      },
+      "responses": [],
+      "expected": {
+        "exit": 1,
+        "stdout": "",
+        "stderr": "Error: Missing snapshot name.\n",
+        "requests": []
+      }
+    },
+    {
+      "name": "lxc password refused",
+      "argv": [
+        "lxc",
+        "password",
+        "lxc_1",
+        "s3cret"
+      ],
+      "env": {
+        "KMERHOSTING_API_KEY": "kh_live_test",
+        "KMERHOSTING_API_URL": "{BASE}",
+        "KMERHOSTING_DOMAIN_SEARCH_URL": "{BASE}"
+      },
+      "responses": [],
+      "expected": {
+        "exit": 1,
+        "stdout": "",
+        "stderr": "Error: Refusing destructive action \"change LXC root password\" for lxc_1. Re-run with --yes.\n",
+        "requests": []
+      }
+    },
+    {
+      "name": "lxc password confirmed",
+      "argv": [
+        "lxc",
+        "password",
+        "lxc_1",
+        "s3cret",
+        "--yes"
+      ],
+      "env": {
+        "KMERHOSTING_API_KEY": "kh_live_test",
+        "KMERHOSTING_API_URL": "{BASE}",
+        "KMERHOSTING_DOMAIN_SEARCH_URL": "{BASE}"
+      },
+      "responses": [
+        {
+          "status": 200,
+          "headers": {
+            "Content-Type": "application/json"
+          },
+          "body": "{\"data\":{\"changed\":true},\"request_id\":\"req_ok\"}"
+        }
+      ],
+      "expected": {
+        "exit": 0,
+        "stdout": "changed: true\n",
+        "stderr": "",
+        "requests": [
+          {
+            "method": "POST",
+            "url": "/v1/lxc/instances/lxc_1/password",
+            "accept": "application/json",
+            "authorization": "Bearer kh_live_test",
+            "content_type": "application/json",
+            "idempotency_key": "<uuid>",
+            "body": "{\"password\":\"s3cret\"}"
+          }
+        ]
+      }
+    },
+    {
+      "name": "lxc password missing password",
+      "argv": [
+        "lxc",
+        "password",
+        "lxc_1",
+        "--yes"
+      ],
+      "env": {
+        "KMERHOSTING_API_KEY": "kh_live_test",
+        "KMERHOSTING_API_URL": "{BASE}",
+        "KMERHOSTING_DOMAIN_SEARCH_URL": "{BASE}"
+      },
+      "responses": [],
+      "expected": {
+        "exit": 1,
+        "stdout": "",
+        "stderr": "Error: Missing new root password.\n",
+        "requests": []
+      }
+    },
+    {
+      "name": "lxc reinstall refused",
+      "argv": [
+        "lxc",
+        "reinstall",
+        "lxc_1",
+        "ubuntu-24.04"
+      ],
+      "env": {
+        "KMERHOSTING_API_KEY": "kh_live_test",
+        "KMERHOSTING_API_URL": "{BASE}",
+        "KMERHOSTING_DOMAIN_SEARCH_URL": "{BASE}"
+      },
+      "responses": [],
+      "expected": {
+        "exit": 1,
+        "stdout": "",
+        "stderr": "Error: Refusing destructive action \"erase and reinstall LXC instance\" for lxc_1. Re-run with --yes.\n",
+        "requests": []
+      }
+    },
+    {
+      "name": "lxc reinstall confirmed",
+      "argv": [
+        "lxc",
+        "reinstall",
+        "lxc_1",
+        "ubuntu-24.04",
+        "--yes"
+      ],
+      "env": {
+        "KMERHOSTING_API_KEY": "kh_live_test",
+        "KMERHOSTING_API_URL": "{BASE}",
+        "KMERHOSTING_DOMAIN_SEARCH_URL": "{BASE}"
+      },
+      "responses": [
+        {
+          "status": 200,
+          "headers": {
+            "Content-Type": "application/json"
+          },
+          "body": "{\"data\":{\"queued\":true},\"request_id\":\"req_ok\"}"
+        }
+      ],
+      "expected": {
+        "exit": 0,
+        "stdout": "queued: true\n",
+        "stderr": "",
+        "requests": [
+          {
+            "method": "POST",
+            "url": "/v1/lxc/instances/lxc_1/reinstall",
+            "accept": "application/json",
+            "authorization": "Bearer kh_live_test",
+            "content_type": "application/json",
+            "idempotency_key": "<uuid>",
+            "body": "{\"distribution\":\"ubuntu-24.04\"}"
+          }
+        ]
+      }
+    },
+    {
+      "name": "lxc terminal-ticket confirmed",
+      "argv": [
+        "lxc",
+        "terminal-ticket",
+        "lxc_1",
+        "--yes"
+      ],
+      "env": {
+        "KMERHOSTING_API_KEY": "kh_live_test",
+        "KMERHOSTING_API_URL": "{BASE}",
+        "KMERHOSTING_DOMAIN_SEARCH_URL": "{BASE}"
+      },
+      "responses": [
+        {
+          "status": 200,
+          "headers": {
+            "Content-Type": "application/json"
+          },
+          "body": "{\"data\":{\"ticket\":\"t_1\",\"expires_in\":60},\"request_id\":\"req_ok\"}"
+        }
+      ],
+      "expected": {
+        "exit": 0,
+        "stdout": "ticket: t_1\nexpires_in: 60\n",
+        "stderr": "",
+        "requests": [
+          {
+            "method": "POST",
+            "url": "/v1/lxc/instances/lxc_1/terminal-ticket",
+            "accept": "application/json",
+            "authorization": "Bearer kh_live_test",
+            "content_type": "application/json",
+            "idempotency_key": "<uuid>",
+            "body": "{}"
+          }
+        ]
+      }
+    },
+    {
+      "name": "lxc terminal-ticket refused",
+      "argv": [
+        "lxc",
+        "terminal-ticket",
+        "lxc_1"
+      ],
+      "env": {
+        "KMERHOSTING_API_KEY": "kh_live_test",
+        "KMERHOSTING_API_URL": "{BASE}",
+        "KMERHOSTING_DOMAIN_SEARCH_URL": "{BASE}"
+      },
+      "responses": [],
+      "expected": {
+        "exit": 1,
+        "stdout": "",
+        "stderr": "Error: Refusing destructive action \"issue LXC terminal access\" for lxc_1. Re-run with --yes.\n",
+        "requests": []
+      }
+    },
+    {
+      "name": "lxc auto-renew off refused",
+      "argv": [
+        "lxc",
+        "auto-renew",
+        "lxc_1",
+        "off"
+      ],
+      "env": {
+        "KMERHOSTING_API_KEY": "kh_live_test",
+        "KMERHOSTING_API_URL": "{BASE}",
+        "KMERHOSTING_DOMAIN_SEARCH_URL": "{BASE}"
+      },
+      "responses": [],
+      "expected": {
+        "exit": 1,
+        "stdout": "",
+        "stderr": "Error: Refusing destructive action \"disable LXC auto-renew\" for lxc_1. Re-run with --yes.\n",
+        "requests": []
+      }
+    },
+    {
+      "name": "lxc auto-renew on",
+      "argv": [
+        "lxc",
+        "auto-renew",
+        "lxc_1",
+        "on"
+      ],
+      "env": {
+        "KMERHOSTING_API_KEY": "kh_live_test",
+        "KMERHOSTING_API_URL": "{BASE}",
+        "KMERHOSTING_DOMAIN_SEARCH_URL": "{BASE}"
+      },
+      "responses": [
+        {
+          "status": 200,
+          "headers": {
+            "Content-Type": "application/json"
+          },
+          "body": "{\"data\":{\"auto_renew\":true},\"request_id\":\"req_ok\"}"
+        }
+      ],
+      "expected": {
+        "exit": 0,
+        "stdout": "auto_renew: true\n",
+        "stderr": "",
+        "requests": [
+          {
+            "method": "PUT",
+            "url": "/v1/lxc/instances/lxc_1/auto-renew",
+            "accept": "application/json",
+            "authorization": "Bearer kh_live_test",
+            "content_type": "application/json",
+            "idempotency_key": "<uuid>",
+            "body": "{\"enabled\":true}"
+          }
+        ]
+      }
+    },
+    {
+      "name": "lxc auto-renew bad",
+      "argv": [
+        "lxc",
+        "auto-renew",
+        "lxc_1",
+        "maybe"
+      ],
+      "env": {
+        "KMERHOSTING_API_KEY": "kh_live_test",
+        "KMERHOSTING_API_URL": "{BASE}",
+        "KMERHOSTING_DOMAIN_SEARCH_URL": "{BASE}"
+      },
+      "responses": [],
+      "expected": {
+        "exit": 1,
+        "stdout": "",
+        "stderr": "Error: LXC auto-renew must be on or off.\n",
+        "requests": []
+      }
+    },
+    {
+      "name": "lxc billing-period 3",
+      "argv": [
+        "lxc",
+        "billing-period",
+        "lxc_1",
+        "3"
+      ],
+      "env": {
+        "KMERHOSTING_API_KEY": "kh_live_test",
+        "KMERHOSTING_API_URL": "{BASE}",
+        "KMERHOSTING_DOMAIN_SEARCH_URL": "{BASE}"
+      },
+      "responses": [
+        {
+          "status": 200,
+          "headers": {
+            "Content-Type": "application/json"
+          },
+          "body": "{\"data\":{\"billing_months\":3},\"request_id\":\"req_ok\"}"
+        }
+      ],
+      "expected": {
+        "exit": 0,
+        "stdout": "billing_months: 3\n",
+        "stderr": "",
+        "requests": [
+          {
+            "method": "PUT",
+            "url": "/v1/lxc/instances/lxc_1/billing-period",
+            "accept": "application/json",
+            "authorization": "Bearer kh_live_test",
+            "content_type": "application/json",
+            "idempotency_key": "<uuid>",
+            "body": "{\"billingMonths\":3}"
+          }
+        ]
+      }
+    },
+    {
+      "name": "lxc billing-period spaces and hex",
+      "argv": [
+        "lxc",
+        "billing-period",
+        "lxc_1",
+        "0xC"
+      ],
+      "env": {
+        "KMERHOSTING_API_KEY": "kh_live_test",
+        "KMERHOSTING_API_URL": "{BASE}",
+        "KMERHOSTING_DOMAIN_SEARCH_URL": "{BASE}"
+      },
+      "responses": [
+        {
+          "status": 200,
+          "headers": {
+            "Content-Type": "application/json"
+          },
+          "body": "{\"data\":{\"billing_months\":12},\"request_id\":\"req_ok\"}"
+        }
+      ],
+      "expected": {
+        "exit": 0,
+        "stdout": "billing_months: 12\n",
+        "stderr": "",
+        "requests": [
+          {
+            "method": "PUT",
+            "url": "/v1/lxc/instances/lxc_1/billing-period",
+            "accept": "application/json",
+            "authorization": "Bearer kh_live_test",
+            "content_type": "application/json",
+            "idempotency_key": "<uuid>",
+            "body": "{\"billingMonths\":12}"
+          }
+        ]
+      }
+    },
+    {
+      "name": "lxc billing-period 6.0",
+      "argv": [
+        "lxc",
+        "billing-period",
+        "lxc_1",
+        " 6.0 "
+      ],
+      "env": {
+        "KMERHOSTING_API_KEY": "kh_live_test",
+        "KMERHOSTING_API_URL": "{BASE}",
+        "KMERHOSTING_DOMAIN_SEARCH_URL": "{BASE}"
+      },
+      "responses": [
+        {
+          "status": 200,
+          "headers": {
+            "Content-Type": "application/json"
+          },
+          "body": "{\"data\":{\"billing_months\":6},\"request_id\":\"req_ok\"}"
+        }
+      ],
+      "expected": {
+        "exit": 0,
+        "stdout": "billing_months: 6\n",
+        "stderr": "",
+        "requests": [
+          {
+            "method": "PUT",
+            "url": "/v1/lxc/instances/lxc_1/billing-period",
+            "accept": "application/json",
+            "authorization": "Bearer kh_live_test",
+            "content_type": "application/json",
+            "idempotency_key": "<uuid>",
+            "body": "{\"billingMonths\":6}"
+          }
+        ]
+      }
+    },
+    {
+      "name": "lxc billing-period invalid",
+      "argv": [
+        "lxc",
+        "billing-period",
+        "lxc_1",
+        "5"
+      ],
+      "env": {
+        "KMERHOSTING_API_KEY": "kh_live_test",
+        "KMERHOSTING_API_URL": "{BASE}",
+        "KMERHOSTING_DOMAIN_SEARCH_URL": "{BASE}"
+      },
+      "responses": [],
+      "expected": {
+        "exit": 1,
+        "stdout": "",
+        "stderr": "Error: LXC billing period must be 1, 3, 6, or 12 months.\n",
+        "requests": []
+      }
+    },
+    {
+      "name": "lxc billing-period text",
+      "argv": [
+        "lxc",
+        "billing-period",
+        "lxc_1",
+        "monthly"
+      ],
+      "env": {
+        "KMERHOSTING_API_KEY": "kh_live_test",
+        "KMERHOSTING_API_URL": "{BASE}",
+        "KMERHOSTING_DOMAIN_SEARCH_URL": "{BASE}"
+      },
+      "responses": [],
+      "expected": {
+        "exit": 1,
+        "stdout": "",
+        "stderr": "Error: LXC billing period must be 1, 3, 6, or 12 months.\n",
+        "requests": []
+      }
+    },
+    {
+      "name": "kvm list",
+      "argv": [
+        "kvm",
+        "list"
+      ],
+      "env": {
+        "KMERHOSTING_API_KEY": "kh_live_test",
+        "KMERHOSTING_API_URL": "{BASE}",
+        "KMERHOSTING_DOMAIN_SEARCH_URL": "{BASE}"
+      },
+      "responses": [
+        {
+          "status": 200,
+          "headers": {
+            "Content-Type": "application/json"
+          },
+          "body": "{\"data\":[{\"id\":\"kvm_1\",\"status\":\"running\"}],\"request_id\":\"req_ok\"}"
+        }
+      ],
+      "expected": {
+        "exit": 0,
+        "stdout": "id     status \n-----  -------\nkvm_1  running\n",
+        "stderr": "",
+        "requests": [
+          {
+            "method": "GET",
+            "url": "/v1/kvm/instances",
+            "accept": "application/json",
+            "authorization": "Bearer kh_live_test",
+            "content_type": null,
+            "idempotency_key": null,
+            "body": null
+          }
+        ]
+      }
+    },
+    {
+      "name": "kvm get",
+      "argv": [
+        "kvm",
+        "get",
+        "kvm_1"
+      ],
+      "env": {
+        "KMERHOSTING_API_KEY": "kh_live_test",
+        "KMERHOSTING_API_URL": "{BASE}",
+        "KMERHOSTING_DOMAIN_SEARCH_URL": "{BASE}"
+      },
+      "responses": [
+        {
+          "status": 200,
+          "headers": {
+            "Content-Type": "application/json"
+          },
+          "body": "{\"data\":{\"id\":\"kvm_1\"},\"request_id\":\"req_ok\"}"
+        }
+      ],
+      "expected": {
+        "exit": 0,
+        "stdout": "id: kvm_1\n",
+        "stderr": "",
+        "requests": [
+          {
+            "method": "GET",
+            "url": "/v1/kvm/instances/kvm_1",
+            "accept": "application/json",
+            "authorization": "Bearer kh_live_test",
+            "content_type": null,
+            "idempotency_key": null,
+            "body": null
+          }
+        ]
+      }
+    },
+    {
+      "name": "kvm action shutdown refused",
+      "argv": [
+        "kvm",
+        "action",
+        "kvm_1",
+        "shutdown"
+      ],
+      "env": {
+        "KMERHOSTING_API_KEY": "kh_live_test",
+        "KMERHOSTING_API_URL": "{BASE}",
+        "KMERHOSTING_DOMAIN_SEARCH_URL": "{BASE}"
+      },
+      "responses": [],
+      "expected": {
+        "exit": 1,
+        "stdout": "",
+        "stderr": "Error: Refusing destructive action \"shutdown\" for kvm_1. Re-run with --yes.\n",
+        "requests": []
+      }
+    },
+    {
+      "name": "kvm action missing id",
+      "argv": [
+        "kvm",
+        "action"
+      ],
+      "env": {
+        "KMERHOSTING_API_KEY": "kh_live_test",
+        "KMERHOSTING_API_URL": "{BASE}",
+        "KMERHOSTING_DOMAIN_SEARCH_URL": "{BASE}"
+      },
+      "responses": [],
+      "expected": {
+        "exit": 1,
+        "stdout": "",
+        "stderr": "Error: Missing KVM instance id.\n",
+        "requests": []
+      }
+    },
+    {
+      "name": "kvm action restart",
+      "argv": [
+        "kvm",
+        "action",
+        "kvm_1",
+        "restart"
+      ],
+      "env": {
+        "KMERHOSTING_API_KEY": "kh_live_test",
+        "KMERHOSTING_API_URL": "{BASE}",
+        "KMERHOSTING_DOMAIN_SEARCH_URL": "{BASE}"
+      },
+      "responses": [
+        {
+          "status": 200,
+          "headers": {
+            "Content-Type": "application/json"
+          },
+          "body": "{\"data\":{\"queued\":true},\"request_id\":\"req_ok\"}"
+        }
+      ],
+      "expected": {
+        "exit": 0,
+        "stdout": "queued: true\n",
+        "stderr": "",
+        "requests": [
+          {
+            "method": "POST",
+            "url": "/v1/kvm/instances/kvm_1/actions",
+            "accept": "application/json",
+            "authorization": "Bearer kh_live_test",
+            "content_type": "application/json",
+            "idempotency_key": "<uuid>",
+            "body": "{\"action\":\"restart\"}"
+          }
+        ]
+      }
+    },
+    {
+      "name": "kvm action invalid",
+      "argv": [
+        "kvm",
+        "action",
+        "kvm_1",
+        "freeze"
+      ],
+      "env": {
+        "KMERHOSTING_API_KEY": "kh_live_test",
+        "KMERHOSTING_API_URL": "{BASE}",
+        "KMERHOSTING_DOMAIN_SEARCH_URL": "{BASE}"
+      },
+      "responses": [],
+      "expected": {
+        "exit": 1,
+        "stdout": "",
+        "stderr": "Error: KVM action must be start, stop, shutdown, or restart.\n",
+        "requests": []
+      }
+    },
+    {
+      "name": "kvm auto-renew off",
+      "argv": [
+        "kvm",
+        "auto-renew",
+        "kvm_1",
+        "off"
+      ],
+      "env": {
+        "KMERHOSTING_API_KEY": "kh_live_test",
+        "KMERHOSTING_API_URL": "{BASE}",
+        "KMERHOSTING_DOMAIN_SEARCH_URL": "{BASE}"
+      },
+      "responses": [
+        {
+          "status": 200,
+          "headers": {
+            "Content-Type": "application/json"
+          },
+          "body": "{\"data\":{\"auto_renew\":false},\"request_id\":\"req_ok\"}"
+        }
+      ],
+      "expected": {
+        "exit": 0,
+        "stdout": "auto_renew: false\n",
+        "stderr": "",
+        "requests": [
+          {
+            "method": "PUT",
+            "url": "/v1/kvm/instances/kvm_1/auto-renew",
+            "accept": "application/json",
+            "authorization": "Bearer kh_live_test",
+            "content_type": "application/json",
+            "idempotency_key": "<uuid>",
+            "body": "{\"enabled\":false}"
+          }
+        ]
+      }
+    },
+    {
+      "name": "kvm renew",
+      "argv": [
+        "kvm",
+        "renew",
+        "kvm_1"
+      ],
+      "env": {
+        "KMERHOSTING_API_KEY": "kh_live_test",
+        "KMERHOSTING_API_URL": "{BASE}",
+        "KMERHOSTING_DOMAIN_SEARCH_URL": "{BASE}"
+      },
+      "responses": [
+        {
+          "status": 200,
+          "headers": {
+            "Content-Type": "application/json"
+          },
+          "body": "{\"data\":{\"renewed\":true},\"request_id\":\"req_ok\"}"
+        }
+      ],
+      "expected": {
+        "exit": 0,
+        "stdout": "renewed: true\n",
+        "stderr": "",
+        "requests": [
+          {
+            "method": "POST",
+            "url": "/v1/kvm/instances/kvm_1/renew",
+            "accept": "application/json",
+            "authorization": "Bearer kh_live_test",
+            "content_type": "application/json",
+            "idempotency_key": "<uuid>",
+            "body": "{}"
+          }
+        ]
+      }
+    },
+    {
+      "name": "kvm renew 3 months",
+      "argv": [
+        "kvm",
+        "renew",
+        "kvm_1",
+        "3"
+      ],
+      "env": {
+        "KMERHOSTING_API_KEY": "kh_live_test",
+        "KMERHOSTING_API_URL": "{BASE}",
+        "KMERHOSTING_DOMAIN_SEARCH_URL": "{BASE}"
+      },
+      "responses": [
+        {
+          "status": 200,
+          "headers": {
+            "Content-Type": "application/json"
+          },
+          "body": "{\"data\":{\"renewed\":true},\"request_id\":\"req_ok\"}"
+        }
+      ],
+      "expected": {
+        "exit": 0,
+        "stdout": "renewed: true\n",
+        "stderr": "",
+        "requests": [
+          {
+            "method": "POST",
+            "url": "/v1/kvm/instances/kvm_1/renew",
+            "accept": "application/json",
+            "authorization": "Bearer kh_live_test",
+            "content_type": "application/json",
+            "idempotency_key": "<uuid>",
+            "body": "{\"billingMonths\":3}"
+          }
+        ]
+      }
+    },
+    {
+      "name": "kvm renew text months",
+      "argv": [
+        "kvm",
+        "renew",
+        "kvm_1",
+        "abc"
+      ],
+      "env": {
+        "KMERHOSTING_API_KEY": "kh_live_test",
+        "KMERHOSTING_API_URL": "{BASE}",
+        "KMERHOSTING_DOMAIN_SEARCH_URL": "{BASE}"
+      },
+      "responses": [
+        {
+          "status": 200,
+          "headers": {
+            "Content-Type": "application/json"
+          },
+          "body": "{\"data\":{\"renewed\":true},\"request_id\":\"req_ok\"}"
+        }
+      ],
+      "expected": {
+        "exit": 0,
+        "stdout": "renewed: true\n",
+        "stderr": "",
+        "requests": [
+          {
+            "method": "POST",
+            "url": "/v1/kvm/instances/kvm_1/renew",
+            "accept": "application/json",
+            "authorization": "Bearer kh_live_test",
+            "content_type": "application/json",
+            "idempotency_key": "<uuid>",
+            "body": "{}"
+          }
+        ]
+      }
+    },
+    {
+      "name": "kvm renew zero months",
+      "argv": [
+        "kvm",
+        "renew",
+        "kvm_1",
+        "0"
+      ],
+      "env": {
+        "KMERHOSTING_API_KEY": "kh_live_test",
+        "KMERHOSTING_API_URL": "{BASE}",
+        "KMERHOSTING_DOMAIN_SEARCH_URL": "{BASE}"
+      },
+      "responses": [
+        {
+          "status": 200,
+          "headers": {
+            "Content-Type": "application/json"
+          },
+          "body": "{\"data\":{\"renewed\":true},\"request_id\":\"req_ok\"}"
+        }
+      ],
+      "expected": {
+        "exit": 0,
+        "stdout": "renewed: true\n",
+        "stderr": "",
+        "requests": [
+          {
+            "method": "POST",
+            "url": "/v1/kvm/instances/kvm_1/renew",
+            "accept": "application/json",
+            "authorization": "Bearer kh_live_test",
+            "content_type": "application/json",
+            "idempotency_key": "<uuid>",
+            "body": "{}"
+          }
+        ]
+      }
+    },
+    {
+      "name": "kvm renew fractional months",
+      "argv": [
+        "kvm",
+        "renew",
+        "kvm_1",
+        "1.5"
+      ],
+      "env": {
+        "KMERHOSTING_API_KEY": "kh_live_test",
+        "KMERHOSTING_API_URL": "{BASE}",
+        "KMERHOSTING_DOMAIN_SEARCH_URL": "{BASE}"
+      },
+      "responses": [
+        {
+          "status": 200,
+          "headers": {
+            "Content-Type": "application/json"
+          },
+          "body": "{\"data\":{\"renewed\":true},\"request_id\":\"req_ok\"}"
+        }
+      ],
+      "expected": {
+        "exit": 0,
+        "stdout": "renewed: true\n",
+        "stderr": "",
+        "requests": [
+          {
+            "method": "POST",
+            "url": "/v1/kvm/instances/kvm_1/renew",
+            "accept": "application/json",
+            "authorization": "Bearer kh_live_test",
+            "content_type": "application/json",
+            "idempotency_key": "<uuid>",
+            "body": "{\"billingMonths\":1.5}"
+          }
+        ]
+      }
+    },
+    {
+      "name": "kvm renew infinite months",
+      "argv": [
+        "kvm",
+        "renew",
+        "kvm_1",
+        "Infinity"
+      ],
+      "env": {
+        "KMERHOSTING_API_KEY": "kh_live_test",
+        "KMERHOSTING_API_URL": "{BASE}",
+        "KMERHOSTING_DOMAIN_SEARCH_URL": "{BASE}"
+      },
+      "responses": [
+        {
+          "status": 200,
+          "headers": {
+            "Content-Type": "application/json"
+          },
+          "body": "{\"data\":{\"renewed\":true},\"request_id\":\"req_ok\"}"
+        }
+      ],
+      "expected": {
+        "exit": 0,
+        "stdout": "renewed: true\n",
+        "stderr": "",
+        "requests": [
+          {
+            "method": "POST",
+            "url": "/v1/kvm/instances/kvm_1/renew",
+            "accept": "application/json",
+            "authorization": "Bearer kh_live_test",
+            "content_type": "application/json",
+            "idempotency_key": "<uuid>",
+            "body": "{\"billingMonths\":null}"
+          }
+        ]
+      }
+    },
+    {
+      "name": "kvm cancel refused",
+      "argv": [
+        "kvm",
+        "cancel",
+        "kvm_1"
+      ],
+      "env": {
+        "KMERHOSTING_API_KEY": "kh_live_test",
+        "KMERHOSTING_API_URL": "{BASE}",
+        "KMERHOSTING_DOMAIN_SEARCH_URL": "{BASE}"
+      },
+      "responses": [],
+      "expected": {
+        "exit": 1,
+        "stdout": "",
+        "stderr": "Error: Refusing destructive action \"cancel KVM service\" for kvm_1. Re-run with --yes.\n",
+        "requests": []
+      }
+    },
+    {
+      "name": "kvm cancel confirmed",
+      "argv": [
+        "kvm",
+        "cancel",
+        "kvm_1",
+        "--yes"
+      ],
+      "env": {
+        "KMERHOSTING_API_KEY": "kh_live_test",
+        "KMERHOSTING_API_URL": "{BASE}",
+        "KMERHOSTING_DOMAIN_SEARCH_URL": "{BASE}"
+      },
+      "responses": [
+        {
+          "status": 200,
+          "headers": {
+            "Content-Type": "application/json"
+          },
+          "body": "{\"data\":{\"cancel_at\":\"2027-01-01\"},\"request_id\":\"req_ok\"}"
+        }
+      ],
+      "expected": {
+        "exit": 0,
+        "stdout": "cancel_at: 2027-01-01\n",
+        "stderr": "",
+        "requests": [
+          {
+            "method": "POST",
+            "url": "/v1/kvm/instances/kvm_1/cancel",
+            "accept": "application/json",
+            "authorization": "Bearer kh_live_test",
+            "content_type": "application/json",
+            "idempotency_key": "<uuid>",
+            "body": "{}"
+          }
+        ]
+      }
+    },
+    {
+      "name": "kvm keep-service",
+      "argv": [
+        "kvm",
+        "keep-service",
+        "kvm_1"
+      ],
+      "env": {
+        "KMERHOSTING_API_KEY": "kh_live_test",
+        "KMERHOSTING_API_URL": "{BASE}",
+        "KMERHOSTING_DOMAIN_SEARCH_URL": "{BASE}"
+      },
+      "responses": [
+        {
+          "status": 200,
+          "headers": {
+            "Content-Type": "application/json"
+          },
+          "body": "{\"data\":{\"kept\":true},\"request_id\":\"req_ok\"}"
+        }
+      ],
+      "expected": {
+        "exit": 0,
+        "stdout": "kept: true\n",
+        "stderr": "",
+        "requests": [
+          {
+            "method": "POST",
+            "url": "/v1/kvm/instances/kvm_1/keep-service",
+            "accept": "application/json",
+            "authorization": "Bearer kh_live_test",
+            "content_type": "application/json",
+            "idempotency_key": "<uuid>",
+            "body": "{}"
+          }
+        ]
+      }
+    },
+    {
+      "name": "kvm password refused",
+      "argv": [
+        "kvm",
+        "password",
+        "kvm_1"
+      ],
+      "env": {
+        "KMERHOSTING_API_KEY": "kh_live_test",
+        "KMERHOSTING_API_URL": "{BASE}",
+        "KMERHOSTING_DOMAIN_SEARCH_URL": "{BASE}"
+      },
+      "responses": [],
+      "expected": {
+        "exit": 1,
+        "stdout": "",
+        "stderr": "Error: Refusing destructive action \"reset KVM root password\" for kvm_1. Re-run with --yes.\n",
+        "requests": []
+      }
+    },
+    {
+      "name": "kvm password confirmed",
+      "argv": [
+        "kvm",
+        "password",
+        "kvm_1",
+        "n3w",
+        "--yes"
+      ],
+      "env": {
+        "KMERHOSTING_API_KEY": "kh_live_test",
+        "KMERHOSTING_API_URL": "{BASE}",
+        "KMERHOSTING_DOMAIN_SEARCH_URL": "{BASE}"
+      },
+      "responses": [
+        {
+          "status": 200,
+          "headers": {
+            "Content-Type": "application/json"
+          },
+          "body": "{\"data\":{\"reset\":true},\"request_id\":\"req_ok\"}"
+        }
+      ],
+      "expected": {
+        "exit": 0,
+        "stdout": "reset: true\n",
+        "stderr": "",
+        "requests": [
+          {
+            "method": "POST",
+            "url": "/v1/kvm/instances/kvm_1/password",
+            "accept": "application/json",
+            "authorization": "Bearer kh_live_test",
+            "content_type": "application/json",
+            "idempotency_key": "<uuid>",
+            "body": "{\"password\":\"n3w\"}"
+          }
+        ]
+      }
+    },
+    {
+      "name": "kvm renew missing id",
+      "argv": [
+        "kvm",
+        "renew"
+      ],
+      "env": {
+        "KMERHOSTING_API_KEY": "kh_live_test",
+        "KMERHOSTING_API_URL": "{BASE}",
+        "KMERHOSTING_DOMAIN_SEARCH_URL": "{BASE}"
+      },
+      "responses": [],
+      "expected": {
+        "exit": 1,
+        "stdout": "",
+        "stderr": "Error: Missing KVM instance id.\n",
+        "requests": []
+      }
+    },
+    {
+      "name": "kvm snapshots list",
+      "argv": [
+        "kvm",
+        "snapshots",
+        "list",
+        "kvm_1"
+      ],
+      "env": {
+        "KMERHOSTING_API_KEY": "kh_live_test",
+        "KMERHOSTING_API_URL": "{BASE}",
+        "KMERHOSTING_DOMAIN_SEARCH_URL": "{BASE}"
+      },
+      "responses": [
+        {
+          "status": 200,
+          "headers": {
+            "Content-Type": "application/json"
+          },
+          "body": "{\"data\":[{\"id\":\"s1\",\"name\":\"before-upgrade\",\"created_at\":\"2026-08-30T10:00:00Z\"}],\"request_id\":\"req_ok\"}"
+        }
+      ],
+      "expected": {
+        "exit": 0,
+        "stdout": "id  name            created_at          \n--  --------------  --------------------\ns1  before-upgrade  2026-08-30T10:00:00Z\n",
+        "stderr": "",
+        "requests": [
+          {
+            "method": "GET",
+            "url": "/v1/kvm/instances/kvm_1/snapshots",
+            "accept": "application/json",
+            "authorization": "Bearer kh_live_test",
+            "content_type": null,
+            "idempotency_key": null,
+            "body": null
+          }
+        ]
+      }
+    },
+    {
+      "name": "kvm snapshots create",
+      "argv": [
+        "kvm",
+        "snapshots",
+        "create",
+        "kvm_1",
+        "before-upgrade"
+      ],
+      "env": {
+        "KMERHOSTING_API_KEY": "kh_live_test",
+        "KMERHOSTING_API_URL": "{BASE}",
+        "KMERHOSTING_DOMAIN_SEARCH_URL": "{BASE}"
+      },
+      "responses": [
+        {
+          "status": 200,
+          "headers": {
+            "Content-Type": "application/json"
+          },
+          "body": "{\"data\":{\"id\":\"s2\"},\"request_id\":\"req_ok\"}"
+        }
+      ],
+      "expected": {
+        "exit": 0,
+        "stdout": "id: s2\n",
+        "stderr": "",
+        "requests": [
+          {
+            "method": "POST",
+            "url": "/v1/kvm/instances/kvm_1/snapshots",
+            "accept": "application/json",
+            "authorization": "Bearer kh_live_test",
+            "content_type": "application/json",
+            "idempotency_key": "<uuid>",
+            "body": "{\"name\":\"before-upgrade\"}"
+          }
+        ]
+      }
+    },
+    {
+      "name": "kvm snapshots create with description",
+      "argv": [
+        "kvm",
+        "snapshots",
+        "create",
+        "kvm_1",
+        "nightly",
+        "Avant la mise à jour"
+      ],
+      "env": {
+        "KMERHOSTING_API_KEY": "kh_live_test",
+        "KMERHOSTING_API_URL": "{BASE}",
+        "KMERHOSTING_DOMAIN_SEARCH_URL": "{BASE}"
+      },
+      "responses": [
+        {
+          "status": 200,
+          "headers": {
+            "Content-Type": "application/json"
+          },
+          "body": "{\"data\":{\"id\":\"s3\"},\"request_id\":\"req_ok\"}"
+        }
+      ],
+      "expected": {
+        "exit": 0,
+        "stdout": "id: s3\n",
+        "stderr": "",
+        "requests": [
+          {
+            "method": "POST",
+            "url": "/v1/kvm/instances/kvm_1/snapshots",
+            "accept": "application/json",
+            "authorization": "Bearer kh_live_test",
+            "content_type": "application/json",
+            "idempotency_key": "<uuid>",
+            "body": "{\"name\":\"nightly\",\"description\":\"Avant la mise à jour\"}"
+          }
+        ]
+      }
+    },
+    {
+      "name": "kvm snapshots update partial",
+      "argv": [
+        "kvm",
+        "snapshots",
+        "update",
+        "kvm_1",
+        "s1"
+      ],
+      "env": {
+        "KMERHOSTING_API_KEY": "kh_live_test",
+        "KMERHOSTING_API_URL": "{BASE}",
+        "KMERHOSTING_DOMAIN_SEARCH_URL": "{BASE}"
+      },
+      "responses": [
+        {
+          "status": 200,
+          "headers": {
+            "Content-Type": "application/json"
+          },
+          "body": "{\"data\":{\"id\":\"s1\"},\"request_id\":\"req_ok\"}"
+        }
+      ],
+      "expected": {
+        "exit": 0,
+        "stdout": "id: s1\n",
+        "stderr": "",
+        "requests": [
+          {
+            "method": "PATCH",
+            "url": "/v1/kvm/instances/kvm_1/snapshots/s1",
+            "accept": "application/json",
+            "authorization": "Bearer kh_live_test",
+            "content_type": "application/json",
+            "idempotency_key": "<uuid>",
+            "body": "{}"
+          }
+        ]
+      }
+    },
+    {
+      "name": "kvm snapshots update",
+      "argv": [
+        "kvm",
+        "snapshots",
+        "update",
+        "kvm_1",
+        "s1",
+        "renamed",
+        "described"
+      ],
+      "env": {
+        "KMERHOSTING_API_KEY": "kh_live_test",
+        "KMERHOSTING_API_URL": "{BASE}",
+        "KMERHOSTING_DOMAIN_SEARCH_URL": "{BASE}"
+      },
+      "responses": [
+        {
+          "status": 200,
+          "headers": {
+            "Content-Type": "application/json"
+          },
+          "body": "{\"data\":{\"id\":\"s1\"},\"request_id\":\"req_ok\"}"
+        }
+      ],
+      "expected": {
+        "exit": 0,
+        "stdout": "id: s1\n",
+        "stderr": "",
+        "requests": [
+          {
+            "method": "PATCH",
+            "url": "/v1/kvm/instances/kvm_1/snapshots/s1",
+            "accept": "application/json",
+            "authorization": "Bearer kh_live_test",
+            "content_type": "application/json",
+            "idempotency_key": "<uuid>",
+            "body": "{\"name\":\"renamed\",\"description\":\"described\"}"
+          }
+        ]
+      }
+    },
+    {
+      "name": "kvm snapshots delete refused",
+      "argv": [
+        "kvm",
+        "snapshots",
+        "delete",
+        "kvm_1",
+        "s1"
+      ],
+      "env": {
+        "KMERHOSTING_API_KEY": "kh_live_test",
+        "KMERHOSTING_API_URL": "{BASE}",
+        "KMERHOSTING_DOMAIN_SEARCH_URL": "{BASE}"
+      },
+      "responses": [],
+      "expected": {
+        "exit": 1,
+        "stdout": "",
+        "stderr": "Error: Refusing destructive action \"delete snapshot\" for s1. Re-run with --yes.\n",
+        "requests": []
+      }
+    },
+    {
+      "name": "kvm snapshots delete confirmed",
+      "argv": [
+        "kvm",
+        "snapshots",
+        "delete",
+        "kvm_1",
+        "s1",
+        "--yes"
+      ],
+      "env": {
+        "KMERHOSTING_API_KEY": "kh_live_test",
+        "KMERHOSTING_API_URL": "{BASE}",
+        "KMERHOSTING_DOMAIN_SEARCH_URL": "{BASE}"
+      },
+      "responses": [
+        {
+          "status": 200,
+          "headers": {
+            "Content-Type": "application/json"
+          },
+          "body": "{\"data\":{\"deleted\":true},\"request_id\":\"req_ok\"}"
+        }
+      ],
+      "expected": {
+        "exit": 0,
+        "stdout": "deleted: true\n",
+        "stderr": "",
+        "requests": [
+          {
+            "method": "DELETE",
+            "url": "/v1/kvm/instances/kvm_1/snapshots/s1",
+            "accept": "application/json",
+            "authorization": "Bearer kh_live_test",
+            "content_type": null,
+            "idempotency_key": "<uuid>",
+            "body": null
+          }
+        ]
+      }
+    },
+    {
+      "name": "kvm snapshots rollback refused",
+      "argv": [
+        "kvm",
+        "snapshots",
+        "rollback",
+        "kvm_1",
+        "s1"
+      ],
+      "env": {
+        "KMERHOSTING_API_KEY": "kh_live_test",
+        "KMERHOSTING_API_URL": "{BASE}",
+        "KMERHOSTING_DOMAIN_SEARCH_URL": "{BASE}"
+      },
+      "responses": [],
+      "expected": {
+        "exit": 1,
+        "stdout": "",
+        "stderr": "Error: Refusing destructive action \"rollback snapshot\" for s1. Re-run with --yes.\n",
+        "requests": []
+      }
+    },
+    {
+      "name": "kvm snapshots rollback confirmed",
+      "argv": [
+        "kvm",
+        "snapshots",
+        "rollback",
+        "kvm_1",
+        "s1",
+        "--yes"
+      ],
+      "env": {
+        "KMERHOSTING_API_KEY": "kh_live_test",
+        "KMERHOSTING_API_URL": "{BASE}",
+        "KMERHOSTING_DOMAIN_SEARCH_URL": "{BASE}"
+      },
+      "responses": [
+        {
+          "status": 200,
+          "headers": {
+            "Content-Type": "application/json"
+          },
+          "body": "{\"data\":{\"rolled_back\":true},\"request_id\":\"req_ok\"}"
+        }
+      ],
+      "expected": {
+        "exit": 0,
+        "stdout": "rolled_back: true\n",
+        "stderr": "",
+        "requests": [
+          {
+            "method": "POST",
+            "url": "/v1/kvm/instances/kvm_1/snapshots/rollback",
+            "accept": "application/json",
+            "authorization": "Bearer kh_live_test",
+            "content_type": "application/json",
+            "idempotency_key": "<uuid>",
+            "body": "{\"snapshotId\":\"s1\"}"
+          }
+        ]
+      }
+    },
+    {
+      "name": "kvm snapshots unknown",
+      "argv": [
+        "kvm",
+        "snapshots",
+        "copy",
+        "kvm_1"
+      ],
+      "env": {
+        "KMERHOSTING_API_KEY": "kh_live_test",
+        "KMERHOSTING_API_URL": "{BASE}",
+        "KMERHOSTING_DOMAIN_SEARCH_URL": "{BASE}"
+      },
+      "responses": [],
+      "expected": {
+        "exit": 1,
+        "stdout": "",
+        "stderr": "Error: Unknown kvm snapshots command.\n",
+        "requests": []
+      }
+    },
+    {
+      "name": "kvm snapshots missing id",
+      "argv": [
+        "kvm",
+        "snapshots",
+        "list"
+      ],
+      "env": {
+        "KMERHOSTING_API_KEY": "kh_live_test",
+        "KMERHOSTING_API_URL": "{BASE}",
+        "KMERHOSTING_DOMAIN_SEARCH_URL": "{BASE}"
+      },
+      "responses": [],
+      "expected": {
+        "exit": 1,
+        "stdout": "",
+        "stderr": "Error: Missing KVM instance id.\n",
+        "requests": []
+      }
+    },
+    {
+      "name": "vps retired",
+      "argv": [
+        "vps",
+        "list"
+      ],
+      "env": {
+        "KMERHOSTING_API_KEY": "kh_live_test",
+        "KMERHOSTING_API_URL": "{BASE}",
+        "KMERHOSTING_DOMAIN_SEARCH_URL": "{BASE}"
+      },
+      "responses": [],
+      "expected": {
+        "exit": 1,
+        "stdout": "",
+        "stderr": "Error: The `vps` resource was retired. Use `lxc` for LXC inventory or `kvm` for KVM management.\n",
+        "requests": []
+      }
+    },
+    {
+      "name": "unknown command",
+      "argv": [
+        "lxc",
+        "explode"
+      ],
+      "env": {
+        "KMERHOSTING_API_KEY": "kh_live_test",
+        "KMERHOSTING_API_URL": "{BASE}",
+        "KMERHOSTING_DOMAIN_SEARCH_URL": "{BASE}"
+      },
+      "responses": [],
+      "expected": {
+        "exit": 1,
+        "stdout": "",
+        "stderr": "Error: Unknown command. Run `kmerhosting --help` for usage.\n",
+        "requests": []
+      }
+    },
+    {
+      "name": "unknown resource",
+      "argv": [
+        "billing",
+        "invoices"
+      ],
+      "env": {
+        "KMERHOSTING_API_KEY": "kh_live_test",
+        "KMERHOSTING_API_URL": "{BASE}",
+        "KMERHOSTING_DOMAIN_SEARCH_URL": "{BASE}"
+      },
+      "responses": [],
+      "expected": {
+        "exit": 1,
+        "stdout": "",
+        "stderr": "Error: Unknown command. Run `kmerhosting --help` for usage.\n",
+        "requests": []
+      }
+    },
+    {
+      "name": "resource only",
+      "argv": [
+        "account"
+      ],
+      "env": {
+        "KMERHOSTING_API_KEY": "kh_live_test",
+        "KMERHOSTING_API_URL": "{BASE}",
+        "KMERHOSTING_DOMAIN_SEARCH_URL": "{BASE}"
+      },
+      "responses": [],
+      "expected": {
+        "exit": 1,
+        "stdout": "",
+        "stderr": "Error: Unknown command. Run `kmerhosting --help` for usage.\n",
+        "requests": []
+      }
+    },
+    {
+      "name": "api error envelope",
+      "argv": [
+        "account",
+        "get"
+      ],
+      "env": {
+        "KMERHOSTING_API_KEY": "kh_live_test",
+        "KMERHOSTING_API_URL": "{BASE}",
+        "KMERHOSTING_DOMAIN_SEARCH_URL": "{BASE}"
+      },
+      "responses": [
+        {
+          "status": 403,
+          "headers": {
+            "Content-Type": "application/json"
+          },
+          "body": "{\"error\":{\"code\":\"insufficient_scope\",\"message\":\"This key cannot read the account.\",\"request_id\":\"req_403\"}}"
+        }
+      ],
+      "expected": {
+        "exit": 1,
+        "stdout": "",
+        "stderr": "Error: This key cannot read the account. (insufficient_scope, HTTP 403)\nRequest ID: req_403\n",
+        "requests": [
+          {
+            "method": "GET",
+            "url": "/v1/account",
+            "accept": "application/json",
+            "authorization": "Bearer kh_live_test",
+            "content_type": null,
+            "idempotency_key": null,
+            "body": null
+          }
+        ]
+      }
+    },
+    {
+      "name": "api error request id header",
+      "argv": [
+        "services",
+        "list"
+      ],
+      "env": {
+        "KMERHOSTING_API_KEY": "kh_live_test",
+        "KMERHOSTING_API_URL": "{BASE}",
+        "KMERHOSTING_DOMAIN_SEARCH_URL": "{BASE}"
+      },
+      "responses": [
+        {
+          "status": 429,
+          "headers": {
+            "Content-Type": "application/json",
+            "X-Request-Id": "req_hdr"
+          },
+          "body": "{\"error\":{\"code\":\"rate_limited\",\"message\":\"Too many requests.\"}}"
+        }
+      ],
+      "expected": {
+        "exit": 1,
+        "stdout": "",
+        "stderr": "Error: Too many requests. (rate_limited, HTTP 429)\nRequest ID: req_hdr\n",
+        "requests": [
+          {
+            "method": "GET",
+            "url": "/v1/services",
+            "accept": "application/json",
+            "authorization": "Bearer kh_live_test",
+            "content_type": null,
+            "idempotency_key": null,
+            "body": null
+          }
+        ]
+      }
+    },
+    {
+      "name": "api error without envelope",
+      "argv": [
+        "services",
+        "list"
+      ],
+      "env": {
+        "KMERHOSTING_API_KEY": "kh_live_test",
+        "KMERHOSTING_API_URL": "{BASE}",
+        "KMERHOSTING_DOMAIN_SEARCH_URL": "{BASE}"
+      },
+      "responses": [
+        {
+          "status": 502,
+          "headers": {
+            "Content-Type": "text/html"
+          },
+          "body": "<html>Bad gateway</html>"
+        }
+      ],
+      "expected": {
+        "exit": 1,
+        "stdout": "",
+        "stderr": "Error: KmerHosting API request failed with status 502. (request_failed, HTTP 502)\n",
+        "requests": [
+          {
+            "method": "GET",
+            "url": "/v1/services",
+            "accept": "application/json",
+            "authorization": "Bearer kh_live_test",
+            "content_type": null,
+            "idempotency_key": null,
+            "body": null
+          }
+        ]
+      }
+    },
+    {
+      "name": "api error empty body",
+      "argv": [
+        "services",
+        "list"
+      ],
+      "env": {
+        "KMERHOSTING_API_KEY": "kh_live_test",
+        "KMERHOSTING_API_URL": "{BASE}",
+        "KMERHOSTING_DOMAIN_SEARCH_URL": "{BASE}"
+      },
+      "responses": [
+        {
+          "status": 500,
+          "headers": {},
+          "body": ""
+        }
+      ],
+      "expected": {
+        "exit": 1,
+        "stdout": "",
+        "stderr": "Error: KmerHosting API request failed with status 500. (request_failed, HTTP 500)\n",
+        "requests": [
+          {
+            "method": "GET",
+            "url": "/v1/services",
+            "accept": "application/json",
+            "authorization": "Bearer kh_live_test",
+            "content_type": null,
+            "idempotency_key": null,
+            "body": null
+          }
+        ]
+      }
+    },
+    {
+      "name": "api error falsy request id",
+      "argv": [
+        "services",
+        "list"
+      ],
+      "env": {
+        "KMERHOSTING_API_KEY": "kh_live_test",
+        "KMERHOSTING_API_URL": "{BASE}",
+        "KMERHOSTING_DOMAIN_SEARCH_URL": "{BASE}"
+      },
+      "responses": [
+        {
+          "status": 400,
+          "headers": {
+            "Content-Type": "application/json",
+            "X-Request-Id": "req_ignored"
+          },
+          "body": "{\"error\":{\"code\":400,\"message\":12,\"request_id\":\"\"}}"
+        }
+      ],
+      "expected": {
+        "exit": 1,
+        "stdout": "",
+        "stderr": "Error: 12 (400, HTTP 400)\n",
+        "requests": [
+          {
+            "method": "GET",
+            "url": "/v1/services",
+            "accept": "application/json",
+            "authorization": "Bearer kh_live_test",
+            "content_type": null,
+            "idempotency_key": null,
+            "body": null
+          }
+        ]
+      }
+    },
+    {
+      "name": "api error string error",
+      "argv": [
+        "services",
+        "list"
+      ],
+      "env": {
+        "KMERHOSTING_API_KEY": "kh_live_test",
+        "KMERHOSTING_API_URL": "{BASE}",
+        "KMERHOSTING_DOMAIN_SEARCH_URL": "{BASE}"
+      },
+      "responses": [
+        {
+          "status": 401,
+          "headers": {
+            "Content-Type": "application/json"
+          },
+          "body": "{\"error\":\"unauthorized\"}"
+        }
+      ],
+      "expected": {
+        "exit": 1,
+        "stdout": "",
+        "stderr": "Error: KmerHosting API request failed with status 401. (request_failed, HTTP 401)\n",
+        "requests": [
+          {
+            "method": "GET",
+            "url": "/v1/services",
+            "accept": "application/json",
+            "authorization": "Bearer kh_live_test",
+            "content_type": null,
+            "idempotency_key": null,
+            "body": null
+          }
+        ]
+      }
+    },
+    {
+      "name": "api success empty body",
+      "argv": [
+        "services",
+        "list"
+      ],
+      "env": {
+        "KMERHOSTING_API_KEY": "kh_live_test",
+        "KMERHOSTING_API_URL": "{BASE}",
+        "KMERHOSTING_DOMAIN_SEARCH_URL": "{BASE}"
+      },
+      "responses": [
+        {
+          "status": 200,
+          "headers": {},
+          "body": ""
+        }
+      ],
+      "expected": {
+        "exit": 1,
+        "stdout": "",
+        "stderr": "Error: Cannot read properties of undefined (reading 'data')\n",
+        "requests": [
+          {
+            "method": "GET",
+            "url": "/v1/services",
+            "accept": "application/json",
+            "authorization": "Bearer kh_live_test",
+            "content_type": null,
+            "idempotency_key": null,
+            "body": null
+          }
+        ]
+      }
+    },
+    {
+      "name": "api success empty body json",
+      "argv": [
+        "services",
+        "list",
+        "--json"
+      ],
+      "env": {
+        "KMERHOSTING_API_KEY": "kh_live_test",
+        "KMERHOSTING_API_URL": "{BASE}",
+        "KMERHOSTING_DOMAIN_SEARCH_URL": "{BASE}"
+      },
+      "responses": [
+        {
+          "status": 200,
+          "headers": {},
+          "body": ""
+        }
+      ],
+      "expected": {
+        "exit": 0,
+        "stdout": "undefined\n",
+        "stderr": "",
+        "requests": [
+          {
+            "method": "GET",
+            "url": "/v1/services",
+            "accept": "application/json",
+            "authorization": "Bearer kh_live_test",
+            "content_type": null,
+            "idempotency_key": null,
+            "body": null
+          }
+        ]
+      }
+    },
+    {
+      "name": "api success text body",
+      "argv": [
+        "services",
+        "list"
+      ],
+      "env": {
+        "KMERHOSTING_API_KEY": "kh_live_test",
+        "KMERHOSTING_API_URL": "{BASE}",
+        "KMERHOSTING_DOMAIN_SEARCH_URL": "{BASE}"
+      },
+      "responses": [
+        {
+          "status": 200,
+          "headers": {
+            "Content-Type": "text/plain"
+          },
+          "body": "hello"
+        }
+      ],
+      "expected": {
+        "exit": 0,
+        "stdout": "-\n",
+        "stderr": "",
+        "requests": [
+          {
+            "method": "GET",
+            "url": "/v1/services",
+            "accept": "application/json",
+            "authorization": "Bearer kh_live_test",
+            "content_type": null,
+            "idempotency_key": null,
+            "body": null
+          }
+        ]
+      }
+    },
+    {
+      "name": "api success text body json",
+      "argv": [
+        "services",
+        "list",
+        "--json"
+      ],
+      "env": {
+        "KMERHOSTING_API_KEY": "kh_live_test",
+        "KMERHOSTING_API_URL": "{BASE}",
+        "KMERHOSTING_DOMAIN_SEARCH_URL": "{BASE}"
+      },
+      "responses": [
+        {
+          "status": 200,
+          "headers": {
+            "Content-Type": "text/plain"
+          },
+          "body": "hello"
+        }
+      ],
+      "expected": {
+        "exit": 0,
+        "stdout": "\"hello\"\n",
+        "stderr": "",
+        "requests": [
+          {
+            "method": "GET",
+            "url": "/v1/services",
+            "accept": "application/json",
+            "authorization": "Bearer kh_live_test",
+            "content_type": null,
+            "idempotency_key": null,
+            "body": null
+          }
+        ]
+      }
+    },
+    {
+      "name": "api success null body",
+      "argv": [
+        "services",
+        "list"
+      ],
+      "env": {
+        "KMERHOSTING_API_KEY": "kh_live_test",
+        "KMERHOSTING_API_URL": "{BASE}",
+        "KMERHOSTING_DOMAIN_SEARCH_URL": "{BASE}"
+      },
+      "responses": [
+        {
+          "status": 200,
+          "headers": {},
+          "body": "null"
+        }
+      ],
+      "expected": {
+        "exit": 1,
+        "stdout": "",
+        "stderr": "Error: Cannot read properties of null (reading 'data')\n",
+        "requests": [
+          {
+            "method": "GET",
+            "url": "/v1/services",
+            "accept": "application/json",
+            "authorization": "Bearer kh_live_test",
+            "content_type": null,
+            "idempotency_key": null,
+            "body": null
+          }
+        ]
+      }
+    },
+    {
+      "name": "api url env with trailing slashes",
+      "argv": [
+        "account",
+        "get"
+      ],
+      "env": {
+        "KMERHOSTING_API_KEY": "kh_live_test",
+        "KMERHOSTING_API_URL": "{BASE}///",
+        "KMERHOSTING_DOMAIN_SEARCH_URL": "{BASE}"
+      },
+      "responses": [
+        {
+          "status": 200,
+          "headers": {
+            "Content-Type": "application/json"
+          },
+          "body": "{\"data\":{\"id\":\"acc_1\"},\"request_id\":\"req_ok\"}"
+        }
+      ],
+      "expected": {
+        "exit": 0,
+        "stdout": "id: acc_1\n",
+        "stderr": "",
+        "requests": [
+          {
+            "method": "GET",
+            "url": "/v1/account",
+            "accept": "application/json",
+            "authorization": "Bearer kh_live_test",
+            "content_type": null,
+            "idempotency_key": null,
+            "body": null
+          }
+        ]
+      }
+    },
+    {
+      "name": "base-url option wins over env",
+      "argv": [
+        "account",
+        "get",
+        "--base-url",
+        "{BASE}/"
+      ],
+      "env": {
+        "KMERHOSTING_API_KEY": "kh_live_test",
+        "KMERHOSTING_API_URL": "http://127.0.0.1:9",
+        "KMERHOSTING_DOMAIN_SEARCH_URL": "{BASE}"
+      },
+      "responses": [
+        {
+          "status": 200,
+          "headers": {
+            "Content-Type": "application/json"
+          },
+          "body": "{\"data\":{\"id\":\"acc_1\"},\"request_id\":\"req_ok\"}"
+        }
+      ],
+      "expected": {
+        "exit": 0,
+        "stdout": "id: acc_1\n",
+        "stderr": "",
+        "requests": [
+          {
+            "method": "GET",
+            "url": "/v1/account",
+            "accept": "application/json",
+            "authorization": "Bearer kh_live_test",
+            "content_type": null,
+            "idempotency_key": null,
+            "body": null
+          }
+        ]
+      }
+    },
+    {
+      "name": "base-url last occurrence wins",
+      "argv": [
+        "account",
+        "get",
+        "--base-url=http://127.0.0.1:9",
+        "--base-url={BASE}"
+      ],
+      "env": {
+        "KMERHOSTING_API_KEY": "kh_live_test",
+        "KMERHOSTING_API_URL": "{BASE}",
+        "KMERHOSTING_DOMAIN_SEARCH_URL": "{BASE}"
+      },
+      "responses": [
+        {
+          "status": 200,
+          "headers": {
+            "Content-Type": "application/json"
+          },
+          "body": "{\"data\":{\"id\":\"acc_1\"},\"request_id\":\"req_ok\"}"
+        }
+      ],
+      "expected": {
+        "exit": 0,
+        "stdout": "id: acc_1\n",
+        "stderr": "",
+        "requests": [
+          {
+            "method": "GET",
+            "url": "/v1/account",
+            "accept": "application/json",
+            "authorization": "Bearer kh_live_test",
+            "content_type": null,
+            "idempotency_key": null,
+            "body": null
+          }
+        ]
+      }
+    },
+    {
+      "name": "empty base-url",
+      "argv": [
+        "account",
+        "get",
+        "--base-url="
+      ],
+      "env": {
+        "KMERHOSTING_API_KEY": "kh_live_test",
+        "KMERHOSTING_API_URL": "{BASE}",
+        "KMERHOSTING_DOMAIN_SEARCH_URL": "{BASE}"
+      },
+      "responses": [],
+      "expected": {
+        "exit": 1,
+        "stdout": "",
+        "stderr": "Error: Failed to parse URL from /v1/account\n",
+        "requests": []
+      }
+    },
+    {
+      "name": "invalid base-url",
+      "argv": [
+        "account",
+        "get",
+        "--base-url",
+        "not a url"
+      ],
+      "env": {
+        "KMERHOSTING_API_KEY": "kh_live_test",
+        "KMERHOSTING_API_URL": "{BASE}",
+        "KMERHOSTING_DOMAIN_SEARCH_URL": "{BASE}"
+      },
+      "responses": [],
+      "expected": {
+        "exit": 1,
+        "stdout": "",
+        "stderr": "Error: Failed to parse URL from not a url/v1/account\n",
+        "requests": []
+      }
+    },
+    {
+      "name": "unreachable api",
+      "argv": [
+        "account",
+        "get"
+      ],
+      "env": {
+        "KMERHOSTING_API_KEY": "kh_live_test",
+        "KMERHOSTING_API_URL": "http://127.0.0.1:9",
+        "KMERHOSTING_DOMAIN_SEARCH_URL": "{BASE}"
+      },
+      "responses": [],
+      "expected": {
+        "exit": 1,
+        "stdout": "",
+        "stderr": "Error: fetch failed\n",
+        "requests": []
+      }
+    },
+    {
+      "name": "empty idempotency key sends none",
+      "argv": [
+        "email",
+        "provision",
+        "em_1",
+        "--idempotency-key="
+      ],
+      "env": {
+        "KMERHOSTING_API_KEY": "kh_live_test",
+        "KMERHOSTING_API_URL": "{BASE}",
+        "KMERHOSTING_DOMAIN_SEARCH_URL": "{BASE}"
+      },
+      "responses": [
+        {
+          "status": 200,
+          "headers": {
+            "Content-Type": "application/json"
+          },
+          "body": "{\"data\":{\"provisioned\":true},\"request_id\":\"req_ok\"}"
+        }
+      ],
+      "expected": {
+        "exit": 0,
+        "stdout": "provisioned: true\n",
+        "stderr": "",
+        "requests": [
+          {
+            "method": "POST",
+            "url": "/v1/email/services/em_1/provision",
+            "accept": "application/json",
+            "authorization": "Bearer kh_live_test",
+            "content_type": "application/json",
+            "idempotency_key": null,
+            "body": "{}"
+          }
+        ]
+      }
+    },
+    {
+      "name": "domains search",
+      "argv": [
+        "domains",
+        "search",
+        "example.com",
+        "example.cm"
+      ],
+      "env": {
+        "KMERHOSTING_API_KEY": null,
+        "KMERHOSTING_API_URL": "{BASE}",
+        "KMERHOSTING_DOMAIN_SEARCH_URL": "{BASE}/"
+      },
+      "responses": [
+        {
+          "status": 200,
+          "headers": {
+            "Content-Type": "application/json"
+          },
+          "body": "{\"results\":[{\"domainName\":\"example.com\",\"registrar\":{\"status\":\"available\"},\"price\":{\"registration_price_usd\":12.5,\"renewal_price_usd\":14}},{\"domainName\":\"example.cm\",\"registrar\":{\"available\":false,\"customerPriceUsd\":20}}]}"
+        }
+      ],
+      "expected": {
+        "exit": 0,
+        "stdout": "domain       status       registration_usd  renewal_usd\n-----------  -----------  ----------------  -----------\nexample.com  available    12.5              14         \nexample.cm   unavailable  20                -          \n",
+        "stderr": "",
+        "requests": [
+          {
+            "method": "GET",
+            "url": "/api/domain-search?domains=example.com%2Cexample.cm",
+            "accept": "application/json",
+            "authorization": null,
+            "content_type": null,
+            "idempotency_key": null,
+            "body": null
+          }
+        ]
+      }
+    },
+    {
+      "name": "domains search json",
+      "argv": [
+        "domains",
+        "search",
+        "example.com",
+        "--json"
+      ],
+      "env": {
+        "KMERHOSTING_API_KEY": null,
+        "KMERHOSTING_API_URL": "{BASE}",
+        "KMERHOSTING_DOMAIN_SEARCH_URL": "{BASE}"
+      },
+      "responses": [
+        {
+          "status": 200,
+          "headers": {
+            "Content-Type": "application/json"
+          },
+          "body": "{\"results\":[{\"domainName\":\"example.com\"}],\"cached\":false}"
+        }
+      ],
+      "expected": {
+        "exit": 0,
+        "stdout": "{\n  \"results\": [\n    {\n      \"domainName\": \"example.com\"\n    }\n  ],\n  \"cached\": false\n}\n",
+        "stderr": "",
+        "requests": [
+          {
+            "method": "GET",
+            "url": "/api/domain-search?domains=example.com",
+            "accept": "application/json",
+            "authorization": null,
+            "content_type": null,
+            "idempotency_key": null,
+            "body": null
+          }
+        ]
+      }
+    },
+    {
+      "name": "domains search trims and encodes",
+      "argv": [
+        "domains",
+        "search",
+        " exämple.cm ",
+        "",
+        "a b.com",
+        "x&y=z.cm"
+      ],
+      "env": {
+        "KMERHOSTING_API_KEY": "kh_live_test",
+        "KMERHOSTING_API_URL": "{BASE}",
+        "KMERHOSTING_DOMAIN_SEARCH_URL": "{BASE}"
+      },
+      "responses": [
+        {
+          "status": 200,
+          "headers": {
+            "Content-Type": "application/json"
+          },
+          "body": "{\"results\":[]}"
+        }
+      ],
+      "expected": {
+        "exit": 0,
+        "stdout": "No results.\n",
+        "stderr": "",
+        "requests": [
+          {
+            "method": "GET",
+            "url": "/api/domain-search?domains=ex%C3%A4mple.cm%2Ca+b.com%2Cx%26y%3Dz.cm",
+            "accept": "application/json",
+            "authorization": null,
+            "content_type": null,
+            "idempotency_key": null,
+            "body": null
+          }
+        ]
+      }
+    },
+    {
+      "name": "domains search unreachable",
+      "argv": [
+        "domains",
+        "search",
+        "example.com"
+      ],
+      "env": {
+        "KMERHOSTING_API_KEY": "kh_live_test",
+        "KMERHOSTING_API_URL": "{BASE}",
+        "KMERHOSTING_DOMAIN_SEARCH_URL": "http://127.0.0.1:9"
+      },
+      "responses": [],
+      "expected": {
+        "exit": 1,
+        "stdout": "",
+        "stderr": "Error: fetch failed\n",
+        "requests": []
+      }
+    },
+    {
+      "name": "domains search no names",
+      "argv": [
+        "domains",
+        "search"
+      ],
+      "env": {
+        "KMERHOSTING_API_KEY": "kh_live_test",
+        "KMERHOSTING_API_URL": "{BASE}",
+        "KMERHOSTING_DOMAIN_SEARCH_URL": "{BASE}"
+      },
+      "responses": [],
+      "expected": {
+        "exit": 1,
+        "stdout": "",
+        "stderr": "Error: Pass between 1 and 20 domain names to `domains search`.\n",
+        "requests": []
+      }
+    },
+    {
+      "name": "domains search blank names",
+      "argv": [
+        "domains",
+        "search",
+        " ",
+        "\t"
+      ],
+      "env": {
+        "KMERHOSTING_API_KEY": "kh_live_test",
+        "KMERHOSTING_API_URL": "{BASE}",
+        "KMERHOSTING_DOMAIN_SEARCH_URL": "{BASE}"
+      },
+      "responses": [],
+      "expected": {
+        "exit": 1,
+        "stdout": "",
+        "stderr": "Error: Pass between 1 and 20 domain names to `domains search`.\n",
+        "requests": []
+      }
+    },
+    {
+      "name": "domains search too many names",
+      "argv": [
+        "domains",
+        "search",
+        "d0.cm",
+        "d1.cm",
+        "d2.cm",
+        "d3.cm",
+        "d4.cm",
+        "d5.cm",
+        "d6.cm",
+        "d7.cm",
+        "d8.cm",
+        "d9.cm",
+        "d10.cm",
+        "d11.cm",
+        "d12.cm",
+        "d13.cm",
+        "d14.cm",
+        "d15.cm",
+        "d16.cm",
+        "d17.cm",
+        "d18.cm",
+        "d19.cm",
+        "d20.cm"
+      ],
+      "env": {
+        "KMERHOSTING_API_KEY": "kh_live_test",
+        "KMERHOSTING_API_URL": "{BASE}",
+        "KMERHOSTING_DOMAIN_SEARCH_URL": "{BASE}"
+      },
+      "responses": [],
+      "expected": {
+        "exit": 1,
+        "stdout": "",
+        "stderr": "Error: Pass between 1 and 20 domain names to `domains search`.\n",
+        "requests": []
+      }
+    },
+    {
+      "name": "domains search rate limited",
+      "argv": [
+        "domains",
+        "search",
+        "example.com"
+      ],
+      "env": {
+        "KMERHOSTING_API_KEY": "kh_live_test",
+        "KMERHOSTING_API_URL": "{BASE}",
+        "KMERHOSTING_DOMAIN_SEARCH_URL": "{BASE}"
+      },
+      "responses": [
+        {
+          "status": 429,
+          "headers": {
+            "Content-Type": "application/json",
+            "Retry-After": "12"
+          },
+          "body": "{\"error\":\"search_rate_limited\",\"message\":\"Too many searches.\"}"
+        }
+      ],
+      "expected": {
+        "exit": 1,
+        "stdout": "",
+        "stderr": "Error: Too many searches. (search_rate_limited, HTTP 429) Retry in 12s.\n",
+        "requests": [
+          {
+            "method": "GET",
+            "url": "/api/domain-search?domains=example.com",
+            "accept": "application/json",
+            "authorization": null,
+            "content_type": null,
+            "idempotency_key": null,
+            "body": null
+          }
+        ]
+      }
+    },
+    {
+      "name": "domains search 429 without body",
+      "argv": [
+        "domains",
+        "search",
+        "example.com"
+      ],
+      "env": {
+        "KMERHOSTING_API_KEY": "kh_live_test",
+        "KMERHOSTING_API_URL": "{BASE}",
+        "KMERHOSTING_DOMAIN_SEARCH_URL": "{BASE}"
+      },
+      "responses": [
+        {
+          "status": 429,
+          "headers": {},
+          "body": ""
+        }
+      ],
+      "expected": {
+        "exit": 1,
+        "stdout": "",
+        "stderr": "Error: Domain search failed with status 429. (search_rate_limited, HTTP 429)\n",
+        "requests": [
+          {
+            "method": "GET",
+            "url": "/api/domain-search?domains=example.com",
+            "accept": "application/json",
+            "authorization": null,
+            "content_type": null,
+            "idempotency_key": null,
+            "body": null
+          }
+        ]
+      }
+    },
+    {
+      "name": "domains search server error text",
+      "argv": [
+        "domains",
+        "search",
+        "example.com"
+      ],
+      "env": {
+        "KMERHOSTING_API_KEY": "kh_live_test",
+        "KMERHOSTING_API_URL": "{BASE}",
+        "KMERHOSTING_DOMAIN_SEARCH_URL": "{BASE}"
+      },
+      "responses": [
+        {
+          "status": 503,
+          "headers": {
+            "Retry-After": ""
+          },
+          "body": "upstream down"
+        }
+      ],
+      "expected": {
+        "exit": 1,
+        "stdout": "",
+        "stderr": "Error: upstream down (request_failed, HTTP 503)\n",
+        "requests": [
+          {
+            "method": "GET",
+            "url": "/api/domain-search?domains=example.com",
+            "accept": "application/json",
+            "authorization": null,
+            "content_type": null,
+            "idempotency_key": null,
+            "body": null
+          }
+        ]
+      }
+    },
+    {
+      "name": "domains search empty body",
+      "argv": [
+        "domains",
+        "search",
+        "example.com"
+      ],
+      "env": {
+        "KMERHOSTING_API_KEY": "kh_live_test",
+        "KMERHOSTING_API_URL": "{BASE}",
+        "KMERHOSTING_DOMAIN_SEARCH_URL": "{BASE}"
+      },
+      "responses": [
+        {
+          "status": 200,
+          "headers": {},
+          "body": ""
+        }
+      ],
+      "expected": {
+        "exit": 0,
+        "stdout": "No results.\n",
+        "stderr": "",
+        "requests": [
+          {
+            "method": "GET",
+            "url": "/api/domain-search?domains=example.com",
+            "accept": "application/json",
+            "authorization": null,
+            "content_type": null,
+            "idempotency_key": null,
+            "body": null
+          }
+        ]
+      }
+    },
+    {
+      "name": "domains search empty body json",
+      "argv": [
+        "domains",
+        "search",
+        "example.com",
+        "--json"
+      ],
+      "env": {
+        "KMERHOSTING_API_KEY": "kh_live_test",
+        "KMERHOSTING_API_URL": "{BASE}",
+        "KMERHOSTING_DOMAIN_SEARCH_URL": "{BASE}"
+      },
+      "responses": [
+        {
+          "status": 200,
+          "headers": {},
+          "body": ""
+        }
+      ],
+      "expected": {
+        "exit": 0,
+        "stdout": "{}\n",
+        "stderr": "",
+        "requests": [
+          {
+            "method": "GET",
+            "url": "/api/domain-search?domains=example.com",
+            "accept": "application/json",
+            "authorization": null,
+            "content_type": null,
+            "idempotency_key": null,
+            "body": null
+          }
+        ]
+      }
+    },
+    {
+      "name": "domains search null body",
+      "argv": [
+        "domains",
+        "search",
+        "example.com"
+      ],
+      "env": {
+        "KMERHOSTING_API_KEY": "kh_live_test",
+        "KMERHOSTING_API_URL": "{BASE}",
+        "KMERHOSTING_DOMAIN_SEARCH_URL": "{BASE}"
+      },
+      "responses": [
+        {
+          "status": 200,
+          "headers": {},
+          "body": "null"
+        }
+      ],
+      "expected": {
+        "exit": 1,
+        "stdout": "",
+        "stderr": "Error: Cannot read properties of null (reading 'results')\n",
+        "requests": [
+          {
+            "method": "GET",
+            "url": "/api/domain-search?domains=example.com",
+            "accept": "application/json",
+            "authorization": null,
+            "content_type": null,
+            "idempotency_key": null,
+            "body": null
+          }
+        ]
+      }
+    },
+    {
+      "name": "domains search null error body",
+      "argv": [
+        "domains",
+        "search",
+        "example.com"
+      ],
+      "env": {
+        "KMERHOSTING_API_KEY": "kh_live_test",
+        "KMERHOSTING_API_URL": "{BASE}",
+        "KMERHOSTING_DOMAIN_SEARCH_URL": "{BASE}"
+      },
+      "responses": [
+        {
+          "status": 500,
+          "headers": {},
+          "body": "null"
+        }
+      ],
+      "expected": {
+        "exit": 1,
+        "stdout": "",
+        "stderr": "Error: Cannot read properties of null (reading 'error')\n",
+        "requests": [
+          {
+            "method": "GET",
+            "url": "/api/domain-search?domains=example.com",
+            "accept": "application/json",
+            "authorization": null,
+            "content_type": null,
+            "idempotency_key": null,
+            "body": null
+          }
+        ]
+      }
+    },
+    {
+      "name": "domains search results not a list",
+      "argv": [
+        "domains",
+        "search",
+        "example.com"
+      ],
+      "env": {
+        "KMERHOSTING_API_KEY": "kh_live_test",
+        "KMERHOSTING_API_URL": "{BASE}",
+        "KMERHOSTING_DOMAIN_SEARCH_URL": "{BASE}"
+      },
+      "responses": [
+        {
+          "status": 200,
+          "headers": {
+            "Content-Type": "application/json"
+          },
+          "body": "{\"results\":{\"a\":1}}"
+        }
+      ],
+      "expected": {
+        "exit": 1,
+        "stdout": "",
+        "stderr": "Error: results.map is not a function\n",
+        "requests": [
+          {
+            "method": "GET",
+            "url": "/api/domain-search?domains=example.com",
+            "accept": "application/json",
+            "authorization": null,
+            "content_type": null,
+            "idempotency_key": null,
+            "body": null
+          }
+        ]
+      }
+    },
+    {
+      "name": "domains search null entry",
+      "argv": [
+        "domains",
+        "search",
+        "example.com"
+      ],
+      "env": {
+        "KMERHOSTING_API_KEY": "kh_live_test",
+        "KMERHOSTING_API_URL": "{BASE}",
+        "KMERHOSTING_DOMAIN_SEARCH_URL": "{BASE}"
+      },
+      "responses": [
+        {
+          "status": 200,
+          "headers": {
+            "Content-Type": "application/json"
+          },
+          "body": "{\"results\":[null]}"
+        }
+      ],
+      "expected": {
+        "exit": 1,
+        "stdout": "",
+        "stderr": "Error: Cannot read properties of null (reading 'registrar')\n",
+        "requests": [
+          {
+            "method": "GET",
+            "url": "/api/domain-search?domains=example.com",
+            "accept": "application/json",
+            "authorization": null,
+            "content_type": null,
+            "idempotency_key": null,
+            "body": null
+          }
+        ]
+      }
+    },
+    {
+      "name": "domains search odd entries",
+      "argv": [
+        "domains",
+        "search",
+        "example.com"
+      ],
+      "env": {
+        "KMERHOSTING_API_KEY": "kh_live_test",
+        "KMERHOSTING_API_URL": "{BASE}",
+        "KMERHOSTING_DOMAIN_SEARCH_URL": "{BASE}"
+      },
+      "responses": [
+        {
+          "status": 200,
+          "headers": {
+            "Content-Type": "application/json"
+          },
+          "body": "{\"results\":[5,{\"domainName\":\"x.cm\",\"registrar\":\"r\",\"price\":{\"registration_price_usd\":null}},{\"domainName\":\"y.cm\",\"registrar\":{\"available\":1,\"status\":null,\"customerPriceUsd\":9.99},\"price\":{\"renewal_price_usd\":\"11\"}}]}"
+        }
+      ],
+      "expected": {
+        "exit": 0,
+        "stdout": "domain  status       registration_usd  renewal_usd\n------  -----------  ----------------  -----------\n-       unavailable  -                 -          \nx.cm    unavailable  -                 -          \ny.cm    available    9.99              11         \n",
+        "stderr": "",
+        "requests": [
+          {
+            "method": "GET",
+            "url": "/api/domain-search?domains=example.com",
+            "accept": "application/json",
+            "authorization": null,
+            "content_type": null,
+            "idempotency_key": null,
+            "body": null
+          }
+        ]
+      }
+    }
+  ]
+}
