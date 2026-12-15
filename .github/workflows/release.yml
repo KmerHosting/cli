@@ -81,9 +81,11 @@ jobs:
           [[ -f "$bin" ]] || bin="$bin.exe"
           version="$("$bin" --version | tr -d '\r')"
           test "$version" = "$(cargo pkgid | sed 's/.*[#@]//')"
-          "$bin" --help | grep -q "KMERHOSTING_API_KEY"
+          help="$("$bin" --help)"
+          grep -q "KMERHOSTING_API_KEY" <<<"$help"
           if [[ "${{ matrix.target }}" == *linux-musl ]]; then
-            file "$bin" | tee /dev/stderr | grep -Eq 'static(-pie)? linked'
+            kind="$(file "$bin")"; echo "$kind"
+            grep -Eq 'static(-pie)? linked|statically linked' <<<"$kind"
           fi
 
       - name: Package
