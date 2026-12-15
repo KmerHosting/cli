@@ -93,12 +93,7 @@ Layout:
 | `tests/cli.rs` | the tests of the TypeScript CLI (`tests/cli.test.ts`) |
 | `tests/typescript_golden.rs` | 152 command lines recorded from the TypeScript CLI, replayed against the binary |
 
-`tests/fixtures/typescript-golden.json` holds, for each command line, what the TypeScript CLI printed on stdout and stderr, its exit status and every request it sent to a local fake API. After a change in KmerHosting/cli, regenerate it from a checkout of that repository (with `bun install` run there) and run the tests:
-
-```bash
-node scripts/typescript-golden.mjs ../cli/dist/index.js > tests/fixtures/typescript-golden.json
-cargo test
-```
+`tests/fixtures/typescript-golden.json` holds, for each command line, what the TypeScript CLI printed on stdout and stderr, its exit status and every request it sent to a local fake API. It was recorded once from KmerHosting/cli (the TypeScript script that recorded it was removed so the repository holds only Rust; its history is in git). `cargo test` replays it.
 
 CI (`.github/workflows/ci.yml`, ubuntu-24.04) runs formatting, clippy, the tests, a release build with a smoke test of the binary, and `cargo audit`.
 

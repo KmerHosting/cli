@@ -1,6 +1,6 @@
 //! Replays every case of `tests/fixtures/typescript-golden.json` against the Rust binary: same exit
 //! status, same stdout and stderr byte for byte, and the same requests (method, path and query,
-//! headers, body) as the TypeScript CLI. Regenerate the fixture with `scripts/typescript-golden.mjs`.
+//! headers, body) as the TypeScript CLI. The fixture was recorded once from the TypeScript CLI.
 
 mod common;
 

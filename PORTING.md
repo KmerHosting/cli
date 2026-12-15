@@ -6,7 +6,7 @@ The CLI has no server side, no Supabase use and no deploy files.
 
 ## How parity is checked
 
-`scripts/typescript-golden.mjs` runs the TypeScript CLI's `main()` under Node (the shebang runtime) for 152 command lines against a local fake API with canned answers, and records stdout, stderr, the exit status and every request (method, path and query, `Accept`, `Authorization`, `Content-Type`, `Idempotency-Key`, body). `tests/typescript_golden.rs` replays every case against the Rust binary and requires identical bytes and requests. The cases cover every command, every usage error, the `--yes` refusals, options in any position, unknown options, API errors with and without an error envelope, empty, text and `null` bodies, network failures, invalid base URLs, table layout (column cap, 32-character cells, Unicode, array-index keys) and number formatting.
+A one-off script (removed since, see git history) ran the TypeScript CLI's `main()` under Node (the shebang runtime) for 152 command lines against a local fake API with canned answers, and records stdout, stderr, the exit status and every request (method, path and query, `Accept`, `Authorization`, `Content-Type`, `Idempotency-Key`, body). `tests/typescript_golden.rs` replays every case against the Rust binary and requires identical bytes and requests. The cases cover every command, every usage error, the `--yes` refusals, options in any position, unknown options, API errors with and without an error envelope, empty, text and `null` bodies, network failures, invalid base URLs, table layout (column cap, 32-character cells, Unicode, array-index keys) and number formatting.
 
 ## Parity table
 
