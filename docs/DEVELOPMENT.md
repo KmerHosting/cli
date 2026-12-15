@@ -85,11 +85,19 @@ Layout:
 | `src/main.rs` | entry point: arguments, environment, exit status |
 | `src/cli.rs` | options (clap), help text, every command |
 | `src/client.rs` | the API calls of `@kmerhosting/sdk` 0.3.0 the CLI uses, and its error format |
+| `src/operations.rs` | `operations` and `call`: every operation of the API by name |
+| `src/operations.json` | the operation table, written by `scripts/sync-operations.py` from the API's OpenAPI document |
 | `src/search.rs` | `domains search` (public endpoint, no key) |
 | `src/output.rs` | human-readable output (tables, `key: value` lines) |
 | `src/js.rs` | the JavaScript behaviour the output depends on (`JSON.stringify`, `String()`, `Number()`, UTF-16 widths) |
 | `tests/cli.rs` | the tests of the TypeScript CLI (`tests/cli.test.ts`) |
-| `tests/typescript_golden.rs` | 152 command lines recorded from the TypeScript CLI, replayed against the binary |
+| `tests/typescript_golden.rs` | 152 command lines recorded from the TypeScript CLI, replayed against the binary (help and version updated for 0.5.0) |
+
+Refresh the operation table when the API adds operations (the SDK and the MCP server use the same table):
+
+```bash
+python3 -I scripts/sync-operations.py https://api.kmerhosting.com/openapi.json src/operations.json
+```
 
 `tests/fixtures/typescript-golden.json` holds, for each command line, what the TypeScript CLI printed on stdout and stderr, its exit status and every request it sent to a local fake API. It was recorded once from KmerHosting/cli (the TypeScript script that recorded it was removed so the repository holds only Rust; its history is in git). `cargo test` replays it.
 

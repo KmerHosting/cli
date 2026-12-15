@@ -7,16 +7,25 @@ use reqwest::Method;
 use serde_json::{Map, Value, json};
 
 use crate::client::{CliError, Client, Payload, Result, encode, http_client};
-use crate::{js, output, search};
+use crate::{js, operations, output, search};
 
-pub const VERSION: &str = "0.4.0";
+pub const VERSION: &str = env!("CARGO_PKG_VERSION");
 const DESTRUCTIVE_ACTIONS: [&str; 3] = ["stop", "shutdown", "delete"];
 
 /// The usage text, printed by `--help` and when no command is given.
-pub const HELP: &str = "KmerHosting CLI 0.4.0
+pub const HELP: &str = concat!(
+    "KmerHosting CLI ",
+    env!("CARGO_PKG_VERSION"),
+    "
 
 Usage:
   kmerhosting <resource> <command> [arguments] [options]
+
+Every operation of the API (account, support, billing, domains, email, hosting, LXC, partner,
+reseller and affiliate program):
+  operations [tag]                         List operations: name, method, path and scope
+  call <operation> [name=value ...]        Run an operation; values fill path parameters and fields
+                                           (--data <json> for a whole body, --output <file> for PDFs)
 
 Resources:
   account get                              Show the authenticated account
@@ -63,13 +72,16 @@ Options:
   --base-url <url>                         Override the API URL
   --idempotency-key <key>                 Reuse a mutation idempotency key
   --target panel|filemanager               Hosting panel-access target
+  --data <json>                            JSON body of a call
+  --output <file>                          Where a call writes a file answer
   --yes                                    Confirm destructive operations
   --version                                Print the CLI version
   --help                                   Print this help
 
 Authentication:
   Set KMERHOSTING_API_KEY in the environment.
-";
+"
+);
 
 /// The options of every command. Positionals and options may come in any order.
 ///
@@ -97,6 +109,12 @@ pub struct Options {
     /// Hosting panel-access target (panel or filemanager).
     #[arg(long)]
     pub target: Option<String>,
+    /// JSON body of `call`.
+    #[arg(long, value_name = "json")]
+    pub data: Option<String>,
+    /// Where `call` writes a file answer.
+    #[arg(long, value_name = "file")]
+    pub output: Option<String>,
     /// Confirm destructive operations.
     #[arg(long)]
     pub yes: bool,
@@ -111,7 +129,7 @@ pub struct Options {
     pub positionals: Vec<String>,
 }
 
-const VALUE_OPTIONS: [&str; 3] = ["base-url", "idempotency-key", "target"];
+const VALUE_OPTIONS: [&str; 5] = ["base-url", "idempotency-key", "target", "data", "output"];
 const SWITCHES: [&str; 4] = ["json", "yes", "version", "help"];
 
 /// Splits the raw arguments the way the TypeScript `parseArgs` does and rewrites them for clap:
@@ -288,6 +306,22 @@ async fn run(options: &Options, env: &Env, out: &mut dyn Write) -> Result<()> {
     let rest = &positionals[positionals.len().min(2)..];
     let arg = |i: usize| rest.get(i);
 
+    if resource == Some("operations") {
+        if options.json {
+            let tag = command.map(str::to_lowercase);
+            let listed: Vec<&Value> = operations::all()
+                .iter()
+                .filter(|op| tag.as_deref().is_none_or(|t| op["tag"].as_str().unwrap_or("").to_lowercase() == t))
+                .collect();
+            print(out, &js::stringify_pretty(&json!(listed)));
+        } else {
+            for line in operations::list(command) {
+                print(out, &line);
+            }
+        }
+        return Ok(());
+    }
+
     let http = http_client()?;
     if resource == Some("domains") && command == Some("search") {
         let found = search::search(&http, rest, env.domain_search_url.as_deref()).await?;
@@ -311,6 +345,33 @@ async fn run(options: &Options, env: &Env, out: &mut dyn Write) -> Result<()> {
         let client = &client;
         async move { client.mutate(method, &path, body, key).await }
     };
+
+    if resource == Some("call") {
+        let name = required(positionals.get(1), "operation name")?;
+        let op = operations::find(name)
+            .ok_or_else(|| CliError::Message(format!("Unknown operation {name}. List them with `kmerhosting operations`.")))?;
+        let call = operations::prepare(op, &positionals[2..], options.data.as_deref())?;
+        if let Some(reason) = operations::needs_confirmation(op)
+            && !yes
+        {
+            return Err(CliError::Message(format!("Refusing {name}: {reason}. Re-run with --yes.")));
+        }
+        if call.file {
+            let target = required(options.output.as_ref(), "--output <file> for the file")?;
+            let bytes = client.download(&call.path).await?;
+            std::fs::write(target, &bytes).map_err(|e| CliError::Message(format!("Cannot write {target}: {e}")))?;
+            print(out, &format!("Saved {} bytes to {target}", bytes.len()));
+            return Ok(());
+        }
+        let result = if call.write {
+            mutate(call.method, call.path, call.body).await?
+        } else if call.method == Method::GET {
+            client.get(&call.path).await?
+        } else {
+            client.read_with(call.method, &call.path, call.body).await?
+        };
+        return print_payload(out, &result, options.json);
+    }
 
     let result = match (resource.unwrap_or(""), command.unwrap_or("")) {
         ("account", "get") => client.get("/v1/account").await?,
@@ -672,8 +733,9 @@ mod tests {
     }
 
     #[test]
-    fn help_text_is_the_typescript_text() {
-        assert!(HELP.starts_with("KmerHosting CLI 0.4.0\n\nUsage:\n"));
+    fn help_text_names_the_version_and_the_key() {
+        assert!(HELP.starts_with(&format!("KmerHosting CLI {VERSION}\n\nUsage:\n")));
+        assert!(HELP.contains("  call <operation> [name=value ...]"));
         assert!(HELP.ends_with("  Set KMERHOSTING_API_KEY in the environment.\n"));
         assert_eq!(VERSION, env!("CARGO_PKG_VERSION"));
     }

@@ -37,13 +37,15 @@ jobs:
         run: cargo clippy --all-targets --all-features --locked -- -D warnings
       - name: Unit tests, ported tests and TypeScript parity (cargo test)
         run: cargo test --locked
+      - name: The operation table is well formed
+        run: python3 -I scripts/sync-operations.py --check src/operations.json
       - name: Release build
         run: cargo build --release --locked
       - name: The release binary prints its version and help, and refuses to run without a key
         run: |
           set -euo pipefail
           bin=target/release/kmerhosting
-          test "$("$bin" --version)" = "0.4.0"
+          test "$("$bin" --version)" = "$(cargo pkgid | sed 's/.*[#@]//')"
           "$bin" --help | grep -q "Set KMERHOSTING_API_KEY in the environment."
           output="$(env -u KMERHOSTING_API_KEY "$bin" account get 2>&1)" && exit 1
           test "$output" = "Error: Set KMERHOSTING_API_KEY or pass apiKey to KmerHostingClient."

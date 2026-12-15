@@ -79,3 +79,52 @@ async fn reports_a_domain_search_rate_limit_with_the_retry_delay() {
     let run = kmerhosting(&strings(&["domains", "search"]), &environment).await;
     assert_eq!(run.exit, 1);
 }
+
+#[tokio::test]
+async fn lists_operations_without_an_api_key() {
+    let run = kmerhosting(&strings(&["operations", "billing"]), &env(&[])).await;
+    assert_eq!(run.exit, 0, "{run:?}");
+    assert!(run.stdout.contains("billing.recharges.create"), "{:?}", run.stdout);
+    assert!(!run.stdout.contains("lxc.instances.list"));
+    let run = kmerhosting(&strings(&["operations", "--json"]), &env(&[])).await;
+    let listed: serde_json::Value = serde_json::from_str(&run.stdout).unwrap();
+    assert!(listed.as_array().unwrap().len() > 200);
+}
+
+#[tokio::test(flavor = "multi_thread", worker_threads = 2)]
+async fn calls_any_operation_by_name() {
+    let api = MockApi::start().await;
+    let environment = env(&[("KMERHOSTING_API_KEY", "kh_test"), ("KMERHOSTING_API_URL", &api.base)]);
+
+    api.reset(vec![Canned::json(200, r#"{"data":{"tickets":[]}}"#)]);
+    let run = kmerhosting(&strings(&["call", "support.tickets.list", "status=open", "--json"]), &environment).await;
+    assert_eq!(run.exit, 0, "{run:?}");
+    let requests = api.requests();
+    assert_eq!(
+        (requests[0].method.as_str(), requests[0].url.as_str()),
+        ("GET", "/v1/support/tickets?status=open")
+    );
+    assert_eq!(requests[0].idempotency_key, None);
+
+    api.reset(vec![Canned::json(202, r#"{"data":{"ok":true}}"#)]);
+    let purchase = ["call", "lxc.upgrade.purchase", "serviceId=s-1", "targetPlan=t2g"];
+    let refused = kmerhosting(&strings(&purchase), &environment).await;
+    assert_eq!(refused.exit, 1);
+    assert!(refused.stderr.contains("paid from the account credit"), "{:?}", refused.stderr);
+    assert!(api.requests().is_empty(), "no request may leave before --yes");
+
+    let mut confirmed = strings(&purchase);
+    confirmed.extend(strings(&["--yes", "--idempotency-key", "upgrade-0001"]));
+    let run = kmerhosting(&confirmed, &environment).await;
+    assert_eq!(run.exit, 0, "{run:?}");
+    let requests = api.requests();
+    assert_eq!(
+        (requests[0].method.as_str(), requests[0].url.as_str()),
+        ("POST", "/v1/lxc/instances/s-1/upgrade")
+    );
+    assert_eq!(requests[0].idempotency_key.as_deref(), Some("upgrade-0001"));
+    assert_eq!(requests[0].body.as_deref(), Some(r#"{"targetPlan":"t2g"}"#));
+
+    let unknown = kmerhosting(&strings(&["call", "account.delete"]), &environment).await;
+    assert!(unknown.stderr.contains("Unknown operation account.delete"), "{:?}", unknown.stderr);
+}
