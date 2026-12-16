@@ -207,6 +207,23 @@ mod tests {
     }
 
     #[test]
+    fn covers_pending_orders_and_failed_recharges() {
+        let pay = find("billing.orders.pay").unwrap();
+        let call = prepare(pay, &strings(&["token=abc"]), None).unwrap();
+        assert_eq!(
+            (call.path.as_str(), call.body),
+            ("/v1/billing/orders/pay", Some(json!({ "token": "abc" })))
+        );
+        assert_eq!(needs_confirmation(pay), Some("it is paid from the account credit"));
+        let orders = find("billing.orders.list").unwrap();
+        assert_eq!(prepare(orders, &[], None).unwrap().path, "/v1/billing/orders");
+        let abandon = find("billing.recharges.abandon").unwrap();
+        let call = prepare(abandon, &[], Some(r#"{"topupIds":["r-1"]}"#)).unwrap();
+        assert_eq!((call.path.as_str(), call.write), ("/v1/billing/recharges/abandon", true));
+        assert!(list(Some("billing")).iter().any(|line| line.starts_with("billing.recharges.list")));
+    }
+
+    #[test]
     fn asks_for_yes_before_irreversible_changes() {
         assert!(needs_confirmation(find("lxc.domains.delete").unwrap()).is_some());
         assert!(needs_confirmation(find("affiliate.payouts.request").unwrap()).is_some());
