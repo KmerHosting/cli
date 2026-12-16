@@ -91,7 +91,7 @@ Layout:
 | `src/output.rs` | human-readable output (tables, `key: value` lines) |
 | `src/js.rs` | the JavaScript behaviour the output depends on (`JSON.stringify`, `String()`, `Number()`, UTF-16 widths) |
 | `tests/cli.rs` | the tests of the TypeScript CLI (`tests/cli.test.ts`) |
-| `tests/typescript_golden.rs` | 152 command lines recorded from the TypeScript CLI, replayed against the binary (help and version updated for 0.5.0) |
+| `tests/typescript_golden.rs` | 152 command lines recorded from the TypeScript CLI, replayed against the binary (help and version updated for 0.6.0) |
 
 Refresh the operation table when the API adds operations (the SDK and the MCP server use the same table):
 
