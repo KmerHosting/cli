@@ -14,7 +14,7 @@
 [![Rust 1.88+](https://img.shields.io/badge/rust-1.88%2B-orange.svg?logo=rust)](https://www.rust-lang.org)
 [![Ubuntu 24.04](https://img.shields.io/badge/CI-Ubuntu%2024.04-e95420.svg?logo=ubuntu&logoColor=white)](.github/workflows/ci.yml)
 
-[Development](docs/DEVELOPMENT.md) · [Porting notes](PORTING.md)
+[API reference](https://api.kmerhosting.com/docs) · [Development](docs/DEVELOPMENT.md) · [Porting notes](PORTING.md)
 
 </div>
 
@@ -52,10 +52,14 @@ kmerhosting call support.tickets.create subject="DNS question" message="Hello"
 kmerhosting call billing.recharges.create amountUsd=10 gateway=notchpay   # returns the payment link
 kmerhosting call lxc.upgrade.purchase serviceId=INSTANCE_ID targetPlan=t2g --yes
 kmerhosting call billing.documents.pdf documentId=INV-1 --output invoice.pdf
+kmerhosting call billing.orders.list                # pending orders and their payment link
+kmerhosting call billing.recharges.list             # recharges, failed ones included
 ```
 
 `call` fills path parameters and body fields from `name=value` (typed from the API's own
 description), or takes a whole body with `--data '{...}'`.
+`kmerhosting operations` prints the names; the full list of operations, with their fields and
+scopes, is in the [API reference](https://api.kmerhosting.com/docs).
 
 - **Safe retries:** every change gets an idempotency key; pass `--idempotency-key` to reuse one.
 - **No surprises:** destructive commands and anything paid from account credit need `--yes`.
