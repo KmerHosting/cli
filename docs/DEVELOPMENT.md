@@ -6,7 +6,7 @@ The details behind the [README](../README.md): architecture, configuration, scri
 
 ```bash
 # Build and install from the official GitHub repository (needs a Rust toolchain, 1.88 or newer):
-cargo install --locked --git https://github.com/KmerHosting/cli-rust
+cargo install --locked --git https://github.com/KmerHosting/cli
 kmerhosting --help
 ```
 

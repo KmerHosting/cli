@@ -29,7 +29,7 @@ A one-off script (removed since, see git history) ran the TypeScript CLI's `main
 | `tests/cli.test.ts` (5 tests) | `tests/cli.rs` (5 tests, same names and assertions, run against the binary) | ported |
 | none | `tests/typescript_golden.rs`, unit tests | added |
 | CI (`bun test`, `tsc`, `dist/index.js` up to date) | `.github/workflows/ci.yml` | replaced by fmt, clippy, tests, release build, binary smoke and `cargo audit` on ubuntu-24.04 |
-| install with `bun add --global github:KmerHosting/cli` | `cargo install --locked --git https://github.com/KmerHosting/cli-rust` | changed (no prebuilt binaries are published; see decisions below) |
+| install with `bun add --global github:KmerHosting/cli` | `cargo install --locked --git https://github.com/KmerHosting/cli` | changed (no prebuilt binaries are published; see decisions below) |
 | `dist/` committed build | none | not applicable |
 
 ## clap
