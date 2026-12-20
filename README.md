@@ -9,7 +9,7 @@
 
 **Your KmerHosting account from the terminal, in one native binary.**
 
-[![CI](https://github.com/KmerHosting/cli-rust/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/KmerHosting/cli-rust/actions/workflows/ci.yml)
+[![CI](https://github.com/KmerHosting/cli/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/KmerHosting/cli/actions/workflows/ci.yml)
 [![License: Apache-2.0](https://img.shields.io/badge/license-Apache--2.0-blue.svg)](LICENSE)
 [![Rust 1.88+](https://img.shields.io/badge/rust-1.88%2B-orange.svg?logo=rust)](https://www.rust-lang.org)
 [![Ubuntu 24.04](https://img.shields.io/badge/CI-Ubuntu%2024.04-e95420.svg?logo=ubuntu&logoColor=white)](.github/workflows/ci.yml)
@@ -27,12 +27,12 @@ readable tables or `--json` for scripts.
 
 ## Install
 
-Download the archive for your system from the [latest release](https://github.com/KmerHosting/cli-rust/releases/latest)
+Download the archive for your system from the [latest release](https://github.com/KmerHosting/cli/releases/latest)
 (Linux x86_64 and arm64, macOS Apple silicon and Intel, Windows x86_64), check it against its
 `.sha256`, and put `kmerhosting` on your `PATH`. Or build it with Cargo:
 
 ```sh
-cargo install --locked --git https://github.com/KmerHosting/cli-rust
+cargo install --locked --git https://github.com/KmerHosting/cli
 export KMERHOSTING_API_KEY='kh_live_...'
 ```
 

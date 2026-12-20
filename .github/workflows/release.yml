@@ -22,7 +22,7 @@ permissions:
   contents: read
 
 concurrency:
-  group: cli-rust-release-${{ github.event.release.tag_name || inputs.tag || github.ref }}
+  group: cli-release-${{ github.event.release.tag_name || inputs.tag || github.ref }}
   cancel-in-progress: false
 
 defaults:

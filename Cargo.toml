@@ -6,7 +6,7 @@ rust-version = "1.88"
 publish = false
 license = "Apache-2.0"
 description = "Official command-line interface for the KmerHosting API (Rust port of KmerHosting/cli)."
-repository = "https://github.com/KmerHosting/cli-rust"
+repository = "https://github.com/KmerHosting/cli"
 
 [[bin]]
 name = "kmerhosting"

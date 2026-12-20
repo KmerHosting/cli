@@ -13,7 +13,7 @@ permissions:
   contents: read
 
 concurrency:
-  group: cli-rust-ci-${{ github.ref }}
+  group: cli-ci-${{ github.ref }}
   cancel-in-progress: true
 
 defaults:
