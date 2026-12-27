@@ -28,13 +28,7 @@ fn text<'a>(op: &'a Value, key: &str) -> &'a str {
 }
 
 /// Scopes whose operations cannot be undone from the API or spend money, and need `--yes`.
-const CONFIRMED_SCOPES: [&str; 5] = [
-    "orders:write",
-    "affiliate:payouts:write",
-    "domains:transfer:write",
-    "lxc:reinstall",
-    "lxc:credentials:write",
-];
+const CONFIRMED_SCOPES: [&str; 4] = ["orders:write", "domains:transfer:write", "lxc:reinstall", "lxc:credentials:write"];
 
 /// Why the operation needs `--yes`, if it does.
 pub fn needs_confirmation(op: &Value) -> Option<&'static str> {
@@ -226,8 +220,28 @@ mod tests {
     #[test]
     fn asks_for_yes_before_irreversible_changes() {
         assert!(needs_confirmation(find("lxc.domains.delete").unwrap()).is_some());
-        assert!(needs_confirmation(find("affiliate.payouts.request").unwrap()).is_some());
+        assert!(needs_confirmation(find("domains.transfer.approve").unwrap()).is_some());
         assert!(needs_confirmation(find("lxc.domains.list").unwrap()).is_none());
         assert!(list(Some("lxc")).iter().any(|line| line.starts_with("lxc.ssh_keys.add")));
+    }
+
+    #[test]
+    fn follows_the_operations_the_api_keeps_in_the_dashboard() {
+        for removed in [
+            "referral.attach",
+            "support.tickets.rate",
+            "billing.refunds.create",
+            "partner.activate",
+            "affiliate.payouts.request",
+        ] {
+            assert!(find(removed).is_none(), "{removed} is no longer an API operation");
+        }
+        let usage = find("lxc.usage").unwrap();
+        let call = prepare(usage, &[], None).unwrap();
+        assert_eq!((call.method, call.path.as_str(), call.write), (Method::GET, "/v1/lxc/usage", false));
+        let route = find("lxc.domains.create").unwrap();
+        assert!(route["fields"].as_array().unwrap().iter().all(|f| f["name"] != "free"));
+        let call = prepare(route, &strings(&["serviceId=s1", "domain=app.example.com"]), None).unwrap();
+        assert_eq!(call.body, Some(json!({ "domain": "app.example.com" })));
     }
 }

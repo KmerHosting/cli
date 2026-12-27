@@ -128,3 +128,46 @@ async fn calls_any_operation_by_name() {
     let unknown = kmerhosting(&strings(&["call", "account.delete"]), &environment).await;
     assert!(unknown.stderr.contains("Unknown operation account.delete"), "{:?}", unknown.stderr);
 }
+
+#[tokio::test(flavor = "multi_thread", worker_threads = 2)]
+async fn reports_per_account_caps_and_dashboard_only_plans() {
+    let api = MockApi::start().await;
+    let environment = env(&[("KMERHOSTING_API_KEY", "kh_test"), ("KMERHOSTING_API_URL", &api.base)]);
+
+    api.reset(vec![
+        Canned::json(
+            429,
+            r#"{"error":{"code":"operation_quota_exceeded","message":"You can open 3 support tickets a day.","request_id":"req_q"}}"#,
+        )
+        .header("Retry-After", "3600"),
+    ]);
+    let run = kmerhosting(
+        &strings(&["call", "support.tickets.create", "subject=DNS", "message=Hello"]),
+        &environment,
+    )
+    .await;
+    assert_eq!(run.exit, 1);
+    assert_eq!(
+        run.stderr,
+        "Error: You can open 3 support tickets a day. (operation_quota_exceeded, HTTP 429)\nRetry in 3600s.\nRequest ID: req_q\n"
+    );
+
+    api.reset(vec![Canned::json(
+        403,
+        r#"{"error":{"code":"free_plan_dashboard_only","message":"Free plans are managed in the Dashboard."}}"#,
+    )]);
+    let run = kmerhosting(&strings(&["call", "lxc.usage"]), &environment).await;
+    assert_eq!(run.exit, 1);
+    assert_eq!(
+        run.stderr,
+        "Error: Free plans are managed in the Dashboard. (free_plan_dashboard_only, HTTP 403)\n"
+    );
+    assert_eq!(api.requests()[0].url, "/v1/lxc/usage");
+
+    let removed = kmerhosting(&strings(&["call", "billing.refunds.create"]), &environment).await;
+    assert!(
+        removed.stderr.contains("Unknown operation billing.refunds.create"),
+        "{:?}",
+        removed.stderr
+    );
+}

@@ -28,6 +28,7 @@ A one-off script (removed since, see git history) ran the TypeScript CLI's `main
 | exit codes 0 / 1 | same | ported |
 | `tests/cli.test.ts` (5 tests) | `tests/cli.rs` (5 tests, same names and assertions, run against the binary) | ported |
 | none | `tests/typescript_golden.rs`, unit tests | added |
+| none | `Retry in Ns.` line after an API error that sends `Retry-After` (rate limits, per-account caps) | added |
 | CI (`bun test`, `tsc`, `dist/index.js` up to date) | `.github/workflows/ci.yml` | replaced by fmt, clippy, tests, release build, binary smoke and `cargo audit` on ubuntu-24.04 |
 | install with `bun add --global github:KmerHosting/cli` | `cargo install --locked --git https://github.com/KmerHosting/cli` | changed (no prebuilt binaries are published; see decisions below) |
 | `dist/` committed build | none | not applicable |

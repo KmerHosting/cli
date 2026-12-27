@@ -20,10 +20,8 @@
 
 ---
 
-The `kmerhosting` command: everything your KmerHosting account can do in the Dashboard, from the
-terminal. Account, support, billing and CamerPay or NotchPay recharges, domains and DNS, Email
-Hosting, Shared Hosting, LXC and KVM servers, the partner, reseller and affiliate programs, with
-readable tables or `--json` for scripts.
+Manage your KmerHosting services from the terminal: domains, DNS, email, hosting, VPS, billing and
+support. Some actions stay in the Dashboard on purpose. Readable tables, or `--json` for scripts.
 
 ## Install
 
@@ -64,6 +62,15 @@ scopes, is in the [API reference](https://api.kmerhosting.com/docs).
 - **Safe retries:** every change gets an idempotency key; pass `--idempotency-key` to reuse one.
 - **No surprises:** destructive commands and anything paid from account credit need `--yes`.
 - **Scriptable:** `--json`, exit status `0` or `1`, errors on stderr with the request ID.
+
+### What stays in the Dashboard, and the limits
+
+The API, and so the CLI, leaves some actions to the Dashboard: account security, free plans, refund
+requests, payouts, referrals and partner agreements. A free plan is refused with HTTP 403
+`free_plan_dashboard_only`, and free hosting or a Free VPS can be read but not changed here.
+Some operations are also capped per account (new services, recharges, support tickets, DNS changes
+and a few others); past the cap the API answers HTTP 429 `operation_quota_exceeded`. The CLI prints
+the API's message and, when the API says how long to wait, `Retry in Ns.`
 
 `KMERHOSTING_API_URL` or `--base-url` points it at another API. `kmerhosting --help` lists every
 command.

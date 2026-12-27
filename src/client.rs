@@ -4,7 +4,8 @@
 //! body adds `Content-Type: application/json`; a mutation adds `Idempotency-Key` (the one passed with
 //! `--idempotency-key`, or a new UUID v4). Path segments are encoded with `encodeURIComponent`. A
 //! non-2xx answer becomes [`CliError::Api`] with the message, code and request id of the API's error
-//! envelope, exactly as the SDK's `KmerHostingError`.
+//! envelope, exactly as the SDK's `KmerHostingError`, plus the `Retry-After` header when the API sends
+//! one (a rate limit, or a per-account cap answered with `429 operation_quota_exceeded`).
 
 use std::time::Duration;
 
@@ -42,6 +43,8 @@ pub enum CliError {
         code: String,
         status: u16,
         request_id: Option<String>,
+        /// The `Retry-After` header: seconds (or an HTTP date) to wait before trying again.
+        retry_after: Option<String>,
     },
     /// Anything else: a usage error, a refused destructive action, a network failure.
     Message(String),
@@ -154,6 +157,7 @@ impl Client {
             .map_err(|_| CliError::from("fetch failed"))?;
         let status = response.status();
         let request_id = header(response.headers(), "X-Request-Id");
+        let retry_after = header(response.headers(), "Retry-After");
         let bytes = response.bytes().await.map_err(|_| CliError::from("fetch failed"))?;
         if !status.is_success() {
             let payload = serde_json::from_slice::<Value>(&bytes).ok();
@@ -167,6 +171,7 @@ impl Client {
                     .unwrap_or_else(|| "request_failed".into()),
                 status: status.as_u16(),
                 request_id: request_id.filter(|id| !id.is_empty()),
+                retry_after: retry_after.filter(|r| !r.is_empty()),
             });
         }
         Ok(bytes.to_vec())
@@ -188,6 +193,7 @@ impl Client {
         let response = request.send().await.map_err(|_| CliError::from("fetch failed"))?;
         let status = response.status();
         let request_id_header = header(response.headers(), "X-Request-Id");
+        let retry_after = header(response.headers(), "Retry-After");
         let text = body_text(response).await?;
         let payload = if text.is_empty() {
             None
@@ -208,6 +214,7 @@ impl Client {
                     Some(id) => js::truthy(Some(id)).then(|| js::string(id)),
                     None => request_id_header.filter(|id| !id.is_empty()),
                 },
+                retry_after: retry_after.filter(|r| !r.is_empty()),
             });
         }
         Ok(payload)

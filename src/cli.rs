@@ -212,8 +212,15 @@ pub async fn main(argv: &[String], env: &Env, out: &mut dyn Write, err: &mut dyn
             code,
             status,
             request_id,
+            retry_after,
         }) => {
             let _ = writeln!(err, "Error: {message} ({code}, HTTP {status})");
+            if let Some(wait) = retry_after {
+                let _ = match wait.trim().parse::<u64>() {
+                    Ok(seconds) => writeln!(err, "Retry in {seconds}s."),
+                    Err(_) => writeln!(err, "Retry after {wait}."),
+                };
+            }
             if let Some(id) = request_id {
                 let _ = writeln!(err, "Request ID: {id}");
             }
