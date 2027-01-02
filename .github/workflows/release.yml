@@ -124,6 +124,7 @@ jobs:
     runs-on: ubuntu-24.04
     permissions:
       contents: write
+      actions: write # starts the npm workflow
     steps:
       - uses: actions/download-artifact@v4
         with:
@@ -147,3 +148,8 @@ jobs:
           # The archives first, then their checksums, so a checksum never points to a missing file.
           gh release upload "$TAG" kmerhosting-cli-*.tar.gz kmerhosting-cli-*.zip --clobber --repo "$GITHUB_REPOSITORY"
           gh release upload "$TAG" *.sha256 SHA256SUMS --clobber --repo "$GITHUB_REPOSITORY"
+
+      - name: Publish to npm (npm.yml)
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh workflow run npm.yml --repo "$GITHUB_REPOSITORY" --ref "${{ github.event.repository.default_branch }}" --field tag="$TAG"

@@ -24,6 +24,10 @@ export KMERHOSTING_API_KEY='kh_live_...'
 
 For a staging or self-hosted API, set `KMERHOSTING_API_URL` or pass `--base-url`.
 
+### The npm packages
+
+`@kmerhosting/cli` is a small launcher; the program is in `@kmerhosting/cli-<system>`, one package per system, listed in `optionalDependencies`. `npm/build.mjs` writes the six packages from the archives of a GitHub release. The `npm` workflow packs, tries and publishes them after each release. To run it by hand: `gh workflow run npm.yml -f tag=vX.Y.Z`.
+
 ## Quick start
 
 ```bash
