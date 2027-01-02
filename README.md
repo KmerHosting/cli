@@ -46,7 +46,7 @@ kmerhosting lxc reinstall INSTANCE_ID ubuntu-24.04 --yes
 
 # Every operation of the API, by name
 kmerhosting operations billing
-kmerhosting call support.tickets.create subject="DNS question" message="Hello"
+kmerhosting call support.tickets.create recipient=support@kmerhosting.com subject="DNS question" message="Hello"
 kmerhosting call billing.recharges.create amountUsd=10 gateway=notchpay   # returns the payment link
 kmerhosting call lxc.upgrade.purchase serviceId=INSTANCE_ID targetPlan=t2g --yes
 kmerhosting call billing.documents.pdf documentId=INV-1 --output invoice.pdf

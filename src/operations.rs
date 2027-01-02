@@ -195,8 +195,9 @@ mod tests {
         let create = find("support.tickets.create").unwrap();
         let missing = prepare(create, &strings(&["subject=DNS"]), None).unwrap_err();
         assert!(matches!(missing, CliError::Message(m) if m == "Missing field message for support.tickets.create."));
-        let call = prepare(create, &[], Some(r#"{"subject":"DNS","message":"Hi"}"#)).unwrap();
-        assert_eq!(call.body, Some(json!({ "subject": "DNS", "message": "Hi" })));
+        let body = json!({ "subject": "DNS", "message": "Hi", "recipient": "support@kmerhosting.com", "priority": "high" });
+        let call = prepare(create, &[], Some(&body.to_string())).unwrap();
+        assert_eq!(call.body, Some(body));
         assert_eq!(needs_confirmation(create), None);
     }
 
@@ -222,6 +223,10 @@ mod tests {
         assert!(needs_confirmation(find("lxc.domains.delete").unwrap()).is_some());
         assert!(needs_confirmation(find("domains.transfer.approve").unwrap()).is_some());
         assert!(needs_confirmation(find("lxc.domains.list").unwrap()).is_none());
+        for name in ["lxc.backups.restore", "lxc.backups.enable", "lxc.backups.disable"] {
+            assert!(needs_confirmation(find(name).unwrap()).is_some(), "{name}");
+        }
+        assert!(needs_confirmation(find("lxc.backups.run").unwrap()).is_none());
         assert!(list(Some("lxc")).iter().any(|line| line.starts_with("lxc.ssh_keys.add")));
     }
 
