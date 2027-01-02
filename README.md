@@ -25,7 +25,13 @@ support. Some actions stay in the Dashboard on purpose. Readable tables, or `--j
 
 ## Install
 
-Download the archive for your system from the [latest release](https://github.com/KmerHosting/cli/releases/latest)
+With npm, on Linux, macOS and Windows (Node.js 18 or newer):
+
+```sh
+npm install -g @kmerhosting/cli
+```
+
+Without Node.js, download the archive for your system from the [latest release](https://github.com/KmerHosting/cli/releases/latest)
 (Linux x86_64 and arm64, macOS Apple silicon and Intel, Windows x86_64), check it against its
 `.sha256`, and put `kmerhosting` on your `PATH`. Or build it with Cargo:
 

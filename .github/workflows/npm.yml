@@ -1,0 +1,146 @@
+name: npm
+
+# Publishes @kmerhosting/cli and its five system packages to npm, from the archives of a GitHub
+# release: the programs are the same files, checked against SHA256SUMS. The Release workflow starts
+# it; it can also be run by hand for an existing tag, as often as needed: what npm already has is
+# skipped. Needs the secret NPM_TOKEN.
+# A pull request that changes the packages tries them with the latest release, and publishes nothing.
+
+on:
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: Release tag to publish (for example v1.2.3)
+        required: true
+        type: string
+  pull_request:
+    paths:
+      - npm/**
+      - .github/workflows/npm.yml
+
+permissions:
+  contents: read
+
+concurrency:
+  group: cli-npm-${{ inputs.tag || github.ref }}
+  cancel-in-progress: false
+
+defaults:
+  run:
+    shell: bash
+
+jobs:
+  pack:
+    name: Pack
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    outputs:
+      version: ${{ steps.pack.outputs.version }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - name: Download the release, check it and pack
+        id: pack
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ inputs.tag }}
+        run: |
+          set -euo pipefail
+          TAG="${TAG:-$(gh release view --json tagName --jq .tagName)}"
+          [[ "$TAG" =~ ^v[0-9]+\.[0-9]+\.[0-9]+$ ]] || { echo "::error::Not a release tag: $TAG"; exit 1; }
+          mkdir archives tarballs
+          cd archives
+          gh release download "$TAG" --repo "$GITHUB_REPOSITORY" --pattern 'kmerhosting-cli-*' --pattern SHA256SUMS
+          sha256sum --check --strict SHA256SUMS
+          for f in *.tar.gz; do tar xzf "$f"; done
+          unzip -q ./*.zip
+          cd ..
+          node npm/build.mjs "${TAG#v}" archives packages
+          for p in packages/*; do npm pack "./$p" --pack-destination tarballs; done
+          ls -l tarballs
+          echo "version=${TAG#v}" >> "$GITHUB_OUTPUT"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: npm-tarballs
+          path: tarballs/*.tgz
+          if-no-files-found: error
+
+  try:
+    name: Try (${{ matrix.system }})
+    needs: pack
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 10
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { os: ubuntu-24.04, system: linux-x64 }
+          - { os: ubuntu-24.04-arm, system: linux-arm64 }
+          - { os: macos-latest, system: darwin-arm64 }
+          - { os: macos-15-intel, system: darwin-x64 }
+          - { os: windows-2022, system: win32-x64 }
+    steps:
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 18
+      - uses: actions/download-artifact@v4
+        with:
+          name: npm-tarballs
+      - name: Install and run
+        env:
+          VERSION: ${{ needs.pack.outputs.version }}
+          SYSTEM: ${{ matrix.system }}
+        run: |
+          set -euo pipefail
+          npm install -g --omit=optional "./kmerhosting-cli-$VERSION.tgz"
+          output="$(kmerhosting --version 2>&1)" && { echo "::error::It started without its program"; exit 1; }
+          grep -q "@kmerhosting/cli-$SYSTEM is missing" <<<"$output"
+          npm install -g "./kmerhosting-cli-$SYSTEM-$VERSION.tgz"
+          test "$(kmerhosting --version | tr -d '\r')" = "$VERSION"
+          output="$(env -u KMERHOSTING_API_KEY kmerhosting account get 2>&1)" && { echo "::error::The exit status was lost"; exit 1; }
+          grep -q "KMERHOSTING_API_KEY" <<<"$output"
+
+  publish:
+    name: Publish
+    needs: [pack, try]
+    if: github.event_name == 'workflow_dispatch'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    permissions:
+      contents: read
+      id-token: write # signed proof that the packages come from this workflow
+    steps:
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          registry-url: https://registry.npmjs.org
+      - uses: actions/download-artifact@v4
+        with:
+          name: npm-tarballs
+      - name: Publish the system packages, then @kmerhosting/cli
+        env:
+          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
+          VERSION: ${{ needs.pack.outputs.version }}
+          PROVENANCE: ${{ !github.event.repository.private }}
+        run: |
+          set -euo pipefail
+          [[ -n "$NODE_AUTH_TOKEN" ]] || { echo "::error::The secret NPM_TOKEN is missing in this repository"; exit 1; }
+          for system in -linux-x64 -linux-arm64 -darwin-arm64 -darwin-x64 -win32-x64 ""; do
+            if npm view "@kmerhosting/cli$system@$VERSION" version 2>/dev/null | grep -q .; then
+              echo "@kmerhosting/cli$system $VERSION is already there"
+            else
+              npm publish "./kmerhosting-cli$system-$VERSION.tgz" --access public --provenance="$PROVENANCE"
+            fi
+          done
+      - name: Install it from npm
+        env:
+          VERSION: ${{ needs.pack.outputs.version }}
+        run: |
+          set -euo pipefail
+          for _ in $(seq 20); do
+            if npm install -g --prefer-online "@kmerhosting/cli@$VERSION" && [[ "$(kmerhosting --version)" == "$VERSION" ]]; then exit 0; fi
+            sleep 15
+          done
+          echo "::error::npm does not serve $VERSION yet"; exit 1
