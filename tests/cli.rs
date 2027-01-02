@@ -142,7 +142,13 @@ async fn reports_per_account_caps_and_dashboard_only_plans() {
         .header("Retry-After", "3600"),
     ]);
     let run = kmerhosting(
-        &strings(&["call", "support.tickets.create", "subject=DNS", "message=Hello"]),
+        &strings(&[
+            "call",
+            "support.tickets.create",
+            "recipient=support@kmerhosting.com",
+            "subject=DNS",
+            "message=Hello",
+        ]),
         &environment,
     )
     .await;
