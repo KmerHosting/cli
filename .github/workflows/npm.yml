@@ -3,7 +3,8 @@ name: npm
 # Publishes @kmerhosting/cli and its five system packages to npm, from the archives of a GitHub
 # release: the programs are the same files, checked against SHA256SUMS. The Release workflow starts
 # it; it can also be run by hand for an existing tag, as often as needed: what npm already has is
-# skipped. Needs the secret NPM_TOKEN.
+# skipped. npm accepts it through a trusted publisher (this file, set on each package), or the secret
+# NPM_TOKEN. With a stage-only token the packages wait for an approval on npmjs.com.
 # A pull request that changes the packages tries them with the latest release, and publishes nothing.
 
 on:
@@ -115,26 +116,37 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 24
+          check-latest: true # npm stage needs npm 11.15
           registry-url: https://registry.npmjs.org
       - uses: actions/download-artifact@v4
         with:
           name: npm-tarballs
       - name: Publish the system packages, then @kmerhosting/cli
+        id: publish
         env:
           NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
           VERSION: ${{ needs.pack.outputs.version }}
           PROVENANCE: ${{ !github.event.repository.private }}
         run: |
           set -euo pipefail
-          [[ -n "$NODE_AUTH_TOKEN" ]] || { echo "::error::The secret NPM_TOKEN is missing in this repository"; exit 1; }
+          [[ -n "$NODE_AUTH_TOKEN" ]] || echo "::notice::No NPM_TOKEN: each package needs this workflow as its trusted publisher"
+          staged=
           for system in -linux-x64 -linux-arm64 -darwin-arm64 -darwin-x64 -win32-x64 ""; do
             if npm view "@kmerhosting/cli$system@$VERSION" version 2>/dev/null | grep -q .; then
               echo "@kmerhosting/cli$system $VERSION is already there"
             else
-              npm publish "./kmerhosting-cli$system-$VERSION.tgz" --access public --provenance="$PROVENANCE"
+              options=("./kmerhosting-cli$system-$VERSION.tgz" --access public --provenance="$PROVENANCE")
+              if ! npm publish "${options[@]}" 2>&1 | tee publish.log; then
+                grep -q E_STAGE_REQUIRED publish.log || exit 1
+                npm stage publish "${options[@]}"
+                staged=yes
+              fi
             fi
           done
+          echo "staged=$staged" >> "$GITHUB_OUTPUT"
+          [[ -z "$staged" ]] || echo "::notice::Packages are waiting for an approval in Staged Packages on npmjs.com"
       - name: Install it from npm
+        if: steps.publish.outputs.staged == ''
         env:
           VERSION: ${{ needs.pack.outputs.version }}
         run: |
